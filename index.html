@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV·충전·배터리 3D 지식 성운</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --bg: #04070f;
+    --panel-bg: rgba(9, 15, 29, 0.84);
+    --panel-border: rgba(148, 163, 184, 0.2);
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #a855f7;
+    --danger: #f43f5e;
+    --warn: #fbbf24;
+    --ok: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #0c1730 0%, #060b18 55%, #03050a 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Noto Sans Thai", "Noto Sans Myanmar", "Malgun Gothic", sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  #canvas-container { position: fixed; inset: 0; cursor: grab; }
+  #canvas-container:active { cursor: grabbing; }
+  #labels-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+  .node-label {
+    position: absolute;
+    transform: translate(-50%, -145%);
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(241, 245, 249, 0.92);
+    background: rgba(4, 7, 15, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+  .top-bar {
+    position: fixed; top: 12px; left: 14px; right: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; z-index: 12; pointer-events: none; flex-wrap: wrap;
+  }
+  .glass {
+    pointer-events: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .brand { padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 240px; }
+  .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); flex-shrink: 0; }
+  .brand .sub { font-size: 11px; color: var(--text-dim); }
+  .lang-bar { display: flex; align-items: center; gap: 4px; padding: 6px; }
+  .lang-btn {
+    background: transparent; border: 1px solid transparent; color: var(--text-dim);
+    padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover { color: var(--text); background: rgba(148,163,184,0.12); }
+  .lang-btn.active { color: #04101f; background: var(--accent); border-color: var(--accent); }
+  .hud-stats { display: flex; gap: 8px; padding: 7px 12px; align-items: center; font-size: 11px; }
+  .stat { display: flex; flex-direction: column; align-items: center; min-width: 46px; }
+  .stat .v { font-size: 14px; font-weight: 700; color: var(--text); }
+  .stat .k { font-size: 10px; color: var(--text-dim); }
+
+  .left-panel {
+    position: fixed; top: 82px; left: 14px; width: 256px; max-height: calc(100vh - 100px);
+    overflow-y: auto; padding: 12px; z-index: 10; display: flex; flex-direction: column; gap: 11px;
+  }
+  .left-panel::-webkit-scrollbar { width: 5px; }
+  .left-panel::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 99px; }
+  .section-title { font-size: 10.5px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+  .search-input {
+    width: 100%; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid rgba(148,163,184,0.24); background: rgba(4,7,15,0.7);
+    color: var(--text); font-size: 12px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 8px; border-radius: 999px; font-size: 11px;
+    border: 1px solid rgba(148,163,184,0.22); background: rgba(15,23,42,0.7);
+    color: var(--text-dim); cursor: pointer; transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: rgba(241,245,249,0.4); color: var(--text); }
+  .chip.active { background: rgba(56,189,248,0.16); border-color: var(--accent); color: var(--text); }
+  .chip .swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--text); padding: 2px 0; cursor: pointer; }
+  .toggle-row input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+  .range-wrap { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-dim); }
+  .range-wrap input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+  .cat-list { display: flex; flex-direction: column; gap: 4px; }
+  .cat-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 7px; border-radius: 8px; font-size: 11.5px;
+    border: 1px solid transparent; cursor: pointer; color: var(--text-dim);
+  }
+  .cat-item:hover { background: rgba(148,163,184,0.08); color: var(--text); }
+  .cat-item.active { background: rgba(148,163,184,0.12); border-color: rgba(148,163,184,0.28); color: var(--text); }
+  .cat-item .l { display: flex; align-items: center; gap: 7px; overflow: hidden; }
+  .cat-item .l span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-item .c { font-size: 10.5px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+  .drawer {
+    position: fixed; top: 82px; right: 14px; width: 328px; max-height: calc(100vh - 100px);
+    overflow-y: auto; padding: 14px; z-index: 11; display: none; flex-direction: column; gap: 11px;
+  }
+  .drawer.open { display: flex; }
+  .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .drawer-badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+  .close-btn {
+    background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.22);
+    color: var(--text); width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  }
+  .drawer h2 { font-size: 14.5px; line-height: 1.42; font-weight: 700; user-select: text; }
+  .drawer-meta { font-size: 11px; color: var(--text-dim); display: flex; flex-direction: column; gap: 3px; }
+  .drawer-summary { font-size: 12.2px; line-height: 1.56; color: #e2e8f0; background: rgba(4,7,15,0.45); padding: 10px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.12); user-select: text; }
+  .note-box { font-size: 11.5px; line-height: 1.45; color: #fde68a; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); padding: 8px 10px; border-radius: 10px; }
+  .cta-row { display: flex; flex-direction: column; gap: 6px; }
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 9px 12px; border-radius: 10px; text-decoration: none;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; font-size: 12.5px; font-weight: 700;
+    border: none; cursor: pointer; transition: opacity 0.15s ease;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-secondary {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 7px 10px; border-radius: 9px; text-decoration: none;
+    background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.25);
+    color: #cbd5e1; font-size: 11.5px; font-weight: 600;
+  }
+  .btn-secondary:hover { background: rgba(148,163,184,0.2); color: #fff; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 10.5px; padding: 3px 7px; border-radius: 6px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25); color: #bae6fd; }
+  .rel-list { display: flex; flex-direction: column; gap: 5px; }
+  .rel-link {
+    font-size: 11.5px; color: #7dd3fc; text-decoration: none;
+    padding: 6px 8px; border-radius: 8px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.15);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .rel-link:hover { border-color: var(--accent); color: #e0f2fe; }
+  .conn-item {
+    font-size: 11.2px; padding: 6px 8px; border-radius: 8px;
+    background: rgba(15,23,42,0.65); border: 1px solid rgba(148,163,184,0.14);
+    cursor: pointer; color: #cbd5e1;
+  }
+  .conn-item:hover { border-color: var(--accent); color: #fff; }
+
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 20; display: none;
+    max-width: 260px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(4,7,15,0.92); border: 1px solid rgba(56,189,248,0.35);
+    font-size: 11.5px; line-height: 1.4; box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+  }
+  #tooltip .t-cat { font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+  #tooltip .t-hint { font-size: 10px; color: #7dd3fc; margin-top: 4px; }
+
+  .hint-bar {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    padding: 6px 14px; font-size: 11px; color: var(--text-dim); z-index: 9;
+    white-space: nowrap;
+  }
+  #error-banner {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(4,7,15,0.94); z-index: 50; padding: 24px; text-align: center;
+  }
+  @media (max-width: 820px) {
+    .left-panel { top: auto; bottom: 44px; left: 10px; right: 10px; width: auto; max-height: 36vh; }
+    .drawer { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 62vh; }
+    .hud-stats { display: none; }
+    .hint-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-container"></div>
+<div id="labels-layer"></div>
+
+<div class="top-bar">
+  <div class="brand glass">
+    <h1><span class="dot-live"></span><span id="ui-title">EV·충전·배터리 3D 지식 성운</span></h1>
+    <div class="sub" id="ui-subtitle">2026-10-21 ~ 2026-12-17 · 6개 클러스터 · 뉴스·업무 정보성 메일 통합</div>
+  </div>
+  <div class="lang-bar glass" role="group" aria-label="Language">
+    <button class="lang-btn active" data-lang="ko">KO</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="th">ไทย</button>
+    <button class="lang-btn" data-lang="my">မြန်မာ</button>
+    <button class="lang-btn" data-lang="vi">VI</button>
+    <button class="lang-btn" data-lang="ms">MS</button>
+  </div>
+  <div class="hud-stats glass">
+    <div class="stat"><span class="v" id="stat-nodes">0</span><span class="k" id="lbl-nodes">노드</span></div>
+    <div class="stat"><span class="v" id="stat-edges">0</span><span class="k" id="lbl-edges">연결선</span></div>
+    <div class="stat"><span class="v" id="stat-cross">0</span><span class="k" id="lbl-cross">교차</span></div>
+    <div class="stat"><span class="v" id="stat-urls">0</span><span class="k" id="lbl-urls">원문 URL</span></div>
+  </div>
+</div>
+
+<aside class="left-panel glass">
+  <div>
+    <div class="section-title" id="lbl-search">검색</div>
+    <input id="search-input" class="search-input" type="text" placeholder="키워드·기업·날짜 검색...">
+  </div>
+  <div>
+    <div class="section-title" id="lbl-mode">강조 모드</div>
+    <div class="chip-grid" id="mode-chips">
+      <button class="chip active" data-mode="all" id="mode-all">전체</button>
+      <button class="chip" data-mode="bridge" id="mode-bridge">브리지</button>
+      <button class="chip" data-mode="outlier" id="mode-outlier">특이점</button>
+      <button class="chip" data-mode="work_info" id="mode-work">업무정보</button>
+    </div>
+  </div>
+  <div>
+    <div class="section-title" id="lbl-controls">표시 옵션</div>
+    <label class="toggle-row"><span id="opt-edges">연결선 표시</span><input type="checkbox" id="toggle-edges" checked></label>
+    <label class="toggle-row"><span id="opt-cross">교차 클러스터만</span><input type="checkbox" id="toggle-cross"></label>
+    <label class="toggle-row"><span id="opt-labels">주요 라벨 표시</span><input type="checkbox" id="toggle-labels" checked></label>
+    <label class="toggle-row"><span id="opt-rotate">자동 회전</span><input type="checkbox" id="toggle-rotate" checked></label>
+    <label class="toggle-row"><span id="opt-direct">클릭 시 원문 바로 이동</span><input type="checkbox" id="toggle-direct"></label>
+    <div class="range-wrap" style="margin-top:6px;">
+      <span id="lbl-thresh">유사도 임계값: <b id="thresh-val">0.15</b></span>
+      <input type="range" id="thresh-slider" min="0.10" max="0.50" step="0.01" value="0.15">
+    </div>
+  </div>
+  <div>
+    <div class="section-title" id="lbl-categories">클러스터 필터</div>
+    <div class="cat-list" id="cat-list"></div>
+  </div>
+</aside>
+
+<section class="drawer glass" id="drawer">
+  <div class="drawer-head">
+    <span class="drawer-badge" id="d-badge"></span>
+    <button class="close-btn" id="d-close" aria-label="Close">×</button>
+  </div>
+  <h2 id="d-title"></h2>
+  <div class="drawer-meta">
+    <span id="d-date"></span>
+    <span id="d-sender"></span>
+    <span id="d-metrics"></span>
+  </div>
+  <div class="drawer-summary" id="d-summary"></div>
+  <div class="note-box" id="d-note" style="display:none;"></div>
+  <div class="cta-row">
+    <a id="d-article-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">뉴스 원문 보기 ↗</a>
+    <a id="d-gmail-btn" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Gmail 원본 참조 ↗</a>
+  </div>
+  <div id="d-related-wrap" style="display:none;">
+    <div class="section-title" id="lbl-related">함께 수록된 기사</div>
+    <div class="rel-list" id="d-related"></div>
+  </div>
+  <div>
+    <div class="section-title" id="lbl-tags">핵심 엔티티</div>
+    <div class="tag-list" id="d-tags"></div>
+  </div>
+  <div>
+    <div class="section-title" id="lbl-connected">연결된 노드</div>
+    <div class="rel-list" id="d-connected"></div>
+  </div>
+</section>
+
+<div id="tooltip"></div>
+<div class="hint-bar glass" id="ui-hint">드래그: 회전 · 휠: 줌 · 클릭: 상세 패널 · 더블클릭: 원문 바로 열기</div>
+<div id="error-banner"><div class="glass" style="padding:20px;max-width:460px;"><h2 style="margin-bottom:8px;">데이터 로드 실패</h2><p id="error-text" style="font-size:12.5px;color:#cbd5e1;line-height:1.5;"></p></div></div>
+
+<script>
+const EMBEDDED_DATA = null;
+const DATA_MODE = 'fetch';
+
+const I18N = {
+  ko: {
+    title: 'EV·충전·배터리 3D 지식 성운',
+    subtitle: '뉴스레터·Google 알리미·업무 정보성 메일 통합',
+    nodes: '노드', edges: '연결선', cross: '교차', urls: '원문 URL',
+    search: '검색', searchPh: '키워드·기업·날짜 검색...',
+    mode: '강조 모드', all: '전체', bridge: '브리지', outlier: '특이점', work_info: '업무정보',
+    controls: '표시 옵션', showEdges: '연결선 표시', crossOnly: '교차 클러스터만',
+    labels: '주요 라벨 표시', autoRotate: '자동 회전', directClick: '클릭 시 원문 바로 이동',
+    thresh: '유사도 임계값', categories: '클러스터 필터',
+    openArticle: '뉴스 원문 보기 ↗', openGmail: 'Gmail 원본 참조 ↗',
+    openFallback: 'Gmail에서 원문 열기 ↗', related: '함께 수록된 기사',
+    tags: '핵심 엔티티', connected: '연결된 노드',
+    hint: '드래그: 회전 · 휠: 줌 · 클릭: 상세 패널 · 더블클릭: 원문 바로 열기',
+    dblHint: '더블클릭 → 원문 새 창 열기',
+    dateLbl: '수집일', senderLbl: '출처', degreeLbl: '연결도', crossLbl: '교차연결',
+    sourceTag: { alert: 'Google 알리미', newsletter: '뉴스레터', work_info: '업무 정보성' },
+    untranslated: ''
+  },
+  en: {
+    title: 'EV · Charging · Battery 3D Knowledge Nebula',
+    subtitle: 'Newsletters, Google Alerts & work-related briefings',
+    nodes: 'Nodes', edges: 'Edges', cross: 'Cross', urls: 'Direct URLs',
+    search: 'Search', searchPh: 'Search keyword, company, date...',
+    mode: 'Highlight', all: 'All', bridge: 'Bridges', outlier: 'Outliers', work_info: 'Work Info',
+    controls: 'Display', showEdges: 'Show Edges', crossOnly: 'Cross-cluster only',
+    labels: 'Key Labels', autoRotate: 'Auto-rotate', directClick: 'Open URL on click',
+    thresh: 'Similarity threshold', categories: 'Clusters',
+    openArticle: 'Read Original Article ↗', openGmail: 'Open in Gmail ↗',
+    openFallback: 'Open Source in Gmail ↗', related: 'More Articles in Digest',
+    tags: 'Key Entities', connected: 'Connected Nodes',
+    hint: 'Drag: Orbit · Scroll: Zoom · Click: Details · Double-click: Open article',
+    dblHint: 'Double-click → Open article',
+    dateLbl: 'Date', senderLbl: 'Source', degreeLbl: 'Degree', crossLbl: 'Cross-links',
+    sourceTag: { alert: 'Google Alert', newsletter: 'Newsletter', work_info: 'Work Info' },
+    untranslated: ''
+  },
+  th: {
+    title: 'เนบิวลาความรู้ EV · การชาร์จ · แบตเตอรี่ 3 มิติ',
+    subtitle: 'รวมจดหมายข่าว Google Alerts และอีเมลข้อมูลงาน',
+    nodes: 'โหนด', edges: 'เส้นเชื่อม', cross: 'ข้ามกลุ่ม', urls: 'ลิงก์ข่าว',
+    search: 'ค้นหา', searchPh: 'ค้นหาคำสำคัญ บริษัท วันที่...',
+    mode: 'โหมดเน้น', all: 'ทั้งหมด', bridge: 'ตัวเชื่อม', outlier: 'จุดผิดปกติ', work_info: 'ข้อมูลงาน',
+    controls: 'การแสดงผล', showEdges: 'แสดงเส้นเชื่อม', crossOnly: 'เฉพาะข้ามกลุ่ม',
+    labels: 'ป้ายชื่อหลัก', autoRotate: 'หมุนอัตโนมัติ', directClick: 'คลิกเพื่อเปิดข่าวทันที',
+    thresh: 'ค่าความคล้าย', categories: 'กลุ่มหัวข้อ',
+    openArticle: 'อ่านบทความต้นฉบับ ↗', openGmail: 'เปิดใน Gmail ↗',
+    openFallback: 'เปิดต้นฉบับใน Gmail ↗', related: 'ข่าวเพิ่มเติมในฉบับนี้',
+    tags: 'คำสำคัญ', connected: 'โหนดที่เชื่อมโยง',
+    hint: 'ลาก: หมุน · เลื่อน: ซูม · คลิก: รายละเอียด · ดับเบิลคลิก: เปิดบทความ',
+    dblHint: 'ดับเบิลคลิก → เปิดบทความ',
+    dateLbl: 'วันที่', senderLbl: 'แหล่งที่มา', degreeLbl: 'การเชื่อมโยง', crossLbl: 'ข้ามกลุ่ม',
+    sourceTag: { alert: 'Google Alert', newsletter: 'จดหมายข่าว', work_info: 'ข้อมูลงาน' },
+    untranslated: ''
+  },
+  my: {
+    title: 'EV · အားသွင်း · ဘက်ထရီ 3D အသိပညာ နက်ဗျူလာ',
+    subtitle: 'သတင်းလွှာ၊ Google Alerts နှင့် လုပ်ငန်းဆိုင်ရာ အချက်အလက်အီးမေးလ်များ',
+    nodes: 'နုတ်', edges: 'ချိတ်ဆက်', cross: 'ဖြတ်သန်း', urls: 'မူရင်းလင့်ခ်',
+    search: 'ရှာဖွေရန်', searchPh: 'စကားလုံး၊ ကုမ္ပဏီ၊ ရက်စွဲ...',
+    mode: 'ထင်ရှားပြမှု', all: 'အားလုံး', bridge: 'တံတား', outlier: 'ထူးခြား', work_info: 'လုပ်ငန်း',
+    controls: 'ပြသမှု', showEdges: 'ချိတ်ဆက်မျဉ်းပြ', crossOnly: 'အုပ်စုဖြတ်သန်းသာ',
+    labels: 'အမည်ပြ', autoRotate: 'အလိုအလျောက်လှည့်', directClick: 'နှိပ်လျှင်လင့်ခ်ဖွင့်',
+    thresh: 'တူညီမှုအဆင့်', categories: 'အုပ်စုများ',
+    openArticle: 'မူရင်းသတင်းဖတ်ရန် ↗', openGmail: 'Gmail တွင်ဖွင့်ရန် ↗',
+    openFallback: 'Gmail မှ မူရင်းဖွင့်ရန် ↗', related: 'အတူပါသတင်းများ',
+    tags: 'အဓိကအကြောင်းအရာ', connected: 'ချိတ်ဆက်နုတ်များ',
+    hint: 'ဆွဲရန်: လှည့် · ဘီး: ချဲ့/ချုံ့ · နှိပ်: အသေးစိတ် · နှစ်ချက်နှိပ်: သတင်းဖွင့်',
+    dblHint: 'နှစ်ချက်နှိပ် → သတင်းဖွင့်',
+    dateLbl: 'ရက်စွဲ', senderLbl: 'ရင်းမြစ်', degreeLbl: 'ချိတ်ဆက်မှု', crossLbl: 'ဖြတ်သန်း',
+    sourceTag: { alert: 'Google Alert', newsletter: 'သတင်းလွှာ', work_info: 'လုပ်ငန်းအချက်အလက်' },
+    untranslated: ''
+  },
+  vi: {
+    title: 'Tinh vân Tri thức 3D EV · Sạc · Pin',
+    subtitle: 'Tổng hợp bản tin, Google Alerts & email thông tin công việc',
+    nodes: 'Nút', edges: 'Liên kết', cross: 'Giao cắt', urls: 'URL gốc',
+    search: 'Tìm kiếm', searchPh: 'Tìm từ khóa, công ty, ngày...',
+    mode: 'Chế độ nổi bật', all: 'Tất cả', bridge: 'Cầu nối', outlier: 'Ngoại lệ', work_info: 'Công việc',
+    controls: 'Hiển thị', showEdges: 'Hiện đường nối', crossOnly: 'Chỉ nối chéo cụm',
+    labels: 'Nhãn chính', autoRotate: 'Tự động xoay', directClick: 'Bấm để mở bài ngay',
+    thresh: 'Ngưỡng tương đồng', categories: 'Cụm chủ đề',
+    openArticle: 'Xem bài viết gốc ↗', openGmail: 'Mở trong Gmail ↗',
+    openFallback: 'Mở nguồn trong Gmail ↗', related: 'Bài viết liên quan',
+    tags: 'Thực thể chính', connected: 'Nút đã kết nối',
+    hint: 'Kéo: Xoay · Cuộn: Zoom · Bấm: Chi tiết · Nhấp đúp: Mở bài viết',
+    dblHint: 'Nhấp đúp → Mở bài gốc',
+    dateLbl: 'Ngày', senderLbl: 'Nguồn', degreeLbl: 'Bậc nối', crossLbl: 'Nối chéo',
+    sourceTag: { alert: 'Google Alert', newsletter: 'Bản tin', work_info: 'Thông tin CV' },
+    untranslated: ''
+  },
+  ms: {
+    title: 'Nebula Pengetahuan 3D EV · Pengecasan · Bateri',
+    subtitle: 'Buletin, Google Alerts & e-mel maklumat kerja',
+    nodes: 'Nod', edges: 'Garis', cross: 'Silang', urls: 'URL Asal',
+    search: 'Carian', searchPh: 'Cari kata kunci, syarikat, tarikh...',
+    mode: 'Sorotan', all: 'Semua', bridge: 'Jambatan', outlier: 'Pencilan', work_info: 'Kerja',
+    controls: 'Paparan', showEdges: 'Papar garis', crossOnly: 'Silang kluster sahaja',
+    labels: 'Label utama', autoRotate: 'Putar automatik', directClick: 'Buka URL bila klik',
+    thresh: 'Ambang persamaan', categories: 'Kluster',
+    openArticle: 'Baca Artikel Asal ↗', openGmail: 'Buka di Gmail ↗',
+    openFallback: 'Buka Sumber di Gmail ↗', related: 'Artikel Berkaitan',
+    tags: 'Entiti Utama', connected: 'Nod Berhubung',
+    hint: 'Seret: Putar · Skrol: Zum · Klik: Butiran · Dwiklik: Buka artikel',
+    dblHint: 'Dwiklik → Buka artikel',
+    dateLbl: 'Tarikh', senderLbl: 'Sumber', degreeLbl: 'Darjah', crossLbl: 'Silang',
+    sourceTag: { alert: 'Google Alert', newsletter: 'Buletin', work_info: 'Info Kerja' },
+    untranslated: ''
+  }
+};
+
+let graph = null;
+let currentLang = 'ko';
+let activeCategory = null;
+let activeMode = 'all';
+let searchTerm = '';
+let selectedNode = null;
+let hoveredNode = null;
+let threshold = 0.15;
+
+let scene, camera, renderer, nodeGroup, edgeGroup, labelPool = [];
+let nodeMeshes = [], haloMeshes = [], edgeLines = [];
+let isDragging = false, prevX = 0, prevY = 0, dragDist = 0;
+let spherical = { theta: 0.55, phi: 1.25, radius: 52 };
+let targetSpherical = { theta: 0.55, phi: 1.25, radius: 52 };
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+function getCatName(catName) {
+  const c = graph?.meta?.categoryI18n?.[catName];
+  return (c && c[currentLang]) ? c[currentLang] : catName;
+}
+function getNodeText(n) {
+  const tr = n.translations && n.translations[currentLang];
+  return {
+    subject: (tr && tr.subject) ? tr.subject : n.subject,
+    summary: (tr && tr.summary) ? tr.summary : n.summary
+  };
+}
+function getPrimaryUrl(n) {
+  return n.articleUrl || n.gmailUrl || n.viewUrl || '';
+}
+
+function applyLang() {
+  const t = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.title = t.title;
+  document.getElementById('ui-title').textContent = t.title;
+  document.getElementById('ui-subtitle').textContent = `${graph.meta.dateRange || ''} · ${t.subtitle}`;
+  document.getElementById('lbl-nodes').textContent = t.nodes;
+  document.getElementById('lbl-edges').textContent = t.edges;
+  document.getElementById('lbl-cross').textContent = t.cross;
+  document.getElementById('lbl-urls').textContent = t.urls;
+  document.getElementById('lbl-search').textContent = t.search;
+  document.getElementById('search-input').placeholder = t.searchPh;
+  document.getElementById('lbl-mode').textContent = t.mode;
+  document.getElementById('mode-all').textContent = t.all;
+  document.getElementById('mode-bridge').textContent = t.bridge;
+  document.getElementById('mode-outlier').textContent = t.outlier;
+  document.getElementById('mode-work').textContent = t.work_info;
+  document.getElementById('lbl-controls').textContent = t.controls;
+  document.getElementById('opt-edges').textContent = t.showEdges;
+  document.getElementById('opt-cross').textContent = t.crossOnly;
+  document.getElementById('opt-labels').textContent = t.labels;
+  document.getElementById('opt-rotate').textContent = t.autoRotate;
+  document.getElementById('opt-direct').textContent = t.directClick;
+  document.getElementById('lbl-thresh').innerHTML = `${t.thresh}: <b id="thresh-val">${threshold.toFixed(2)}</b>`;
+  document.getElementById('lbl-categories').textContent = t.categories;
+  document.getElementById('lbl-related').textContent = t.related;
+  document.getElementById('lbl-tags').textContent = t.tags;
+  document.getElementById('lbl-connected').textContent = t.connected;
+  document.getElementById('ui-hint').textContent = t.hint;
+  renderCategoryList();
+  if (selectedNode) openDrawer(selectedNode);
+  updateLabels();
+}
+
+function renderCategoryList() {
+  const wrap = document.getElementById('cat-list');
+  wrap.innerHTML = '';
+  const cats = graph.meta.categories || [];
+  cats.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'cat-item' + (activeCategory === c.name ? ' active' : '');
+    div.innerHTML = `<div class="l"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};flex-shrink:0;"></span><span>${getCatName(c.name)}</span></div><span class="c">${c.count}</span>`;
+    div.onclick = () => {
+      activeCategory = activeCategory === c.name ? null : c.name;
+      renderCategoryList();
+      updateVisibility();
+    };
+    wrap.appendChild(div);
+  });
+}
+
+function nodeMatches(n) {
+  if (activeCategory && n.category !== activeCategory) return false;
+  if (activeMode === 'bridge' && !n.isBridge) return false;
+  if (activeMode === 'outlier' && !n.isOutlier) return false;
+  if (activeMode === 'work_info' && n.sourceType !== 'work_info') return false;
+  if (searchTerm) {
+    const tr = getNodeText(n);
+    const hay = `${n.subject} ${n.summary} ${tr.subject} ${tr.summary} ${n.sender} ${n.date} ${(n.entities||[]).join(' ')}`.toLowerCase();
+    if (!hay.includes(searchTerm)) return false;
+  }
+  return true;
+}
+
+function updateVisibility() {
+  const visSet = new Set();
+  graph.nodes.forEach((n, i) => {
+    const ok = nodeMatches(n);
+    if (ok) visSet.add(n.id);
+    if (nodeMeshes[i]) {
+      nodeMeshes[i].material.opacity = ok ? 0.96 : 0.1;
+      nodeMeshes[i].material.emissiveIntensity = ok ? (n.isBridge || n.isOutlier ? 0.75 : 0.42) : 0.05;
+    }
+    if (haloMeshes[i]) {
+      haloMeshes[i].visible = ok && (n.isBridge || n.isOutlier || n === selectedNode);
+    }
+  });
+  const showEdges = document.getElementById('toggle-edges').checked;
+  const crossOnly = document.getElementById('toggle-cross').checked;
+  edgeLines.forEach(({ line, edge }) => {
+    const show = showEdges && edge.weight >= threshold && (!crossOnly || edge.cross) && visSet.has(edge.source) && visSet.has(edge.target);
+    line.visible = show;
+  });
+  updateLabels();
+}
+
+function initThree() {
+  const container = document.getElementById('canvas-container');
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 400);
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  container.appendChild(renderer.domElement);
+
+  const amb = new THREE.AmbientLight(0xcbd5e1, 0.75);
+  scene.add(amb);
+  const p1 = new THREE.PointLight(0x38bdf8, 1.3, 180);
+  p1.position.set(30, 30, 40);
+  scene.add(p1);
+  const p2 = new THREE.PointLight(0xa855f7, 1.1, 180);
+  p2.position.set(-35, -20, -25);
+  scene.add(p2);
+
+  // Background starfield
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(900 * 3);
+  for (let i = 0; i < 900; i++) {
+    const r = 65 + Math.random() * 95;
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    starPos[i*3] = r * Math.sin(ph) * Math.cos(th);
+    starPos[i*3+1] = r * Math.cos(ph);
+    starPos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.35, transparent: true, opacity: 0.48 });
+  scene.add(new THREE.Points(starGeo, starMat));
+
+  edgeGroup = new THREE.Group();
+  nodeGroup = new THREE.Group();
+  scene.add(edgeGroup);
+  scene.add(nodeGroup);
+
+  const idMap = new Map();
+  graph.nodes.forEach(n => idMap.set(n.id, n));
+
+  // Edges
+  graph.edges.forEach(edge => {
+    const a = idMap.get(edge.source);
+    const b = idMap.get(edge.target);
+    if (!a || !b) return;
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(a.x, a.y, a.z),
+      new THREE.Vector3(b.x, b.y, b.z)
+    ]);
+    const color = edge.cross ? 0x38bdf8 : new THREE.Color(a.color).getHex();
+    const mat = new THREE.LineBasicMaterial({
+      color, transparent: true,
+      opacity: edge.cross ? 0.24 : 0.16,
+      depthWrite: false
+    });
+    const line = new THREE.Line(geo, mat);
+    edgeGroup.add(line);
+    edgeLines.push({ line, edge });
+  });
+
+  // Nodes
+  const sphereGeo = new THREE.SphereGeometry(1, 20, 20);
+  const ringGeo = new THREE.RingGeometry(1.45, 1.85, 24);
+  const labelsLayer = document.getElementById('labels-layer');
+
+  graph.nodes.forEach((n, idx) => {
+    const r = Math.max(0.45, Math.min(1.45, (n.size || 0.9) * 0.62));
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(n.color),
+      emissive: new THREE.Color(n.color),
+      emissiveIntensity: (n.isBridge || n.isOutlier) ? 0.72 : 0.42,
+      roughness: 0.28, metalness: 0.2,
+      transparent: true, opacity: 0.96
+    });
+    const mesh = new THREE.Mesh(sphereGeo, mat);
+    mesh.position.set(n.x, n.y, n.z);
+    mesh.scale.setScalar(r);
+    mesh.userData = { node: n, index: idx };
+    nodeGroup.add(mesh);
+    nodeMeshes.push(mesh);
+
+    const hMat = new THREE.MeshBasicMaterial({
+      color: n.isOutlier ? 0xfbbf24 : (n.isBridge ? 0x38bdf8 : new THREE.Color(n.color).getHex()),
+      side: THREE.DoubleSide, transparent: true, opacity: 0.7
+    });
+    const halo = new THREE.Mesh(ringGeo, hMat);
+    halo.position.set(n.x, n.y, n.z);
+    halo.scale.setScalar(r);
+    halo.visible = Boolean(n.isBridge || n.isOutlier);
+    nodeGroup.add(halo);
+    haloMeshes.push(halo);
+
+    if (n.isBridge || n.isOutlier || n.hasDirectUrl) {
+      const el = document.createElement('div');
+      el.className = 'node-label';
+      el.dataset.nodeId = n.id;
+      labelsLayer.appendChild(el);
+      labelPool.push({ el, node: n });
+    }
+  });
+
+  // Update stats
+  document.getElementById('stat-nodes').textContent = graph.meta.totalNodes || graph.nodes.length;
+  document.getElementById('stat-edges').textContent = graph.meta.totalEdges || graph.edges.length;
+  document.getElementById('stat-cross').textContent = graph.meta.crossEdges || 0;
+  document.getElementById('stat-urls').textContent = graph.meta.verifiedArticleUrls || graph.nodes.filter(x => x.articleUrl).length;
+
+  bindEvents(renderer.domElement);
+  applyLang();
+  updateVisibility();
+  animate();
+}
+
+function bindEvents(dom) {
+  dom.addEventListener('pointerdown', e => {
+    isDragging = true; prevX = e.clientX; prevY = e.clientY; dragDist = 0;
+  });
+  window.addEventListener('pointermove', e => {
+    if (isDragging) {
+      const dx = e.clientX - prevX, dy = e.clientY - prevY;
+      dragDist += Math.hypot(dx, dy);
+      prevX = e.clientX; prevY = e.clientY;
+      targetSpherical.theta -= dx * 0.0065;
+      targetSpherical.phi = Math.max(0.22, Math.min(Math.PI - 0.22, targetSpherical.phi - dy * 0.0065));
+      return;
+    }
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(nodeMeshes);
+    const tip = document.getElementById('tooltip');
+    if (hits.length > 0 && hits[0].object.material.opacity > 0.2) {
+      const n = hits[0].object.userData.node;
+      hoveredNode = n;
+      const t = I18N[currentLang];
+      const tr = getNodeText(n);
+      dom.style.cursor = 'pointer';
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - 275, e.clientX + 14) + 'px';
+      tip.style.top = Math.min(window.innerHeight - 100, e.clientY + 14) + 'px';
+      tip.innerHTML = `<div class="t-cat" style="color:${n.color}">${getCatName(n.category)} · ${n.date}</div><div>${tr.subject}</div><div class="t-hint">${t.dblHint}</div>`;
+    } else {
+      hoveredNode = null;
+      dom.style.cursor = 'grab';
+      tip.style.display = 'none';
+    }
+  });
+  window.addEventListener('pointerup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (dragDist < 6) {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(nodeMeshes);
+      if (hits.length > 0 && hits[0].object.material.opacity > 0.2) {
+        const n = hits[0].object.userData.node;
+        if (document.getElementById('toggle-direct').checked) {
+          const url = getPrimaryUrl(n);
+          if (url) window.open(url, '_blank', 'noopener,noreferrer');
+        }
+        openDrawer(n);
+      }
+    }
+  });
+  dom.addEventListener('dblclick', e => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(nodeMeshes);
+    if (hits.length > 0) {
+      const n = hits[0].object.userData.node;
+      const url = getPrimaryUrl(n);
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  });
+  dom.addEventListener('wheel', e => {
+    e.preventDefault();
+    targetSpherical.radius = Math.max(14, Math.min(110, targetSpherical.radius + e.deltaY * 0.04));
+  }, { passive: false });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  document.getElementById('d-close').onclick = () => {
+    selectedNode = null;
+    document.getElementById('drawer').classList.remove('open');
+    updateVisibility();
+  };
+  document.getElementById('search-input').addEventListener('input', e => {
+    searchTerm = e.target.value.trim().toLowerCase();
+    updateVisibility();
+  });
+  document.querySelectorAll('#mode-chips .chip').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#mode-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeMode = btn.dataset.mode;
+      updateVisibility();
+    };
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLang = btn.dataset.lang;
+      applyLang();
+    };
+  });
+  ['toggle-edges', 'toggle-cross', 'toggle-labels'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateVisibility);
+  });
+  document.getElementById('thresh-slider').addEventListener('input', e => {
+    threshold = parseFloat(e.target.value);
+    document.getElementById('thresh-val').textContent = threshold.toFixed(2);
+    updateVisibility();
+  });
+}
+
+function openDrawer(n) {
+  selectedNode = n;
+  const t = I18N[currentLang];
+  const tr = getNodeText(n);
+  const badge = document.getElementById('d-badge');
+  badge.textContent = getCatName(n.category);
+  badge.style.background = `${n.color}26`;
+  badge.style.border = `1px solid ${n.color}66`;
+  badge.style.color = n.color;
+
+  document.getElementById('d-title').textContent = tr.subject;
+  const stLabel = (t.sourceTag && t.sourceTag[n.sourceType]) || n.sourceType || '';
+  document.getElementById('d-date').textContent = `${t.dateLbl}: ${n.date} · ${stLabel}`;
+  document.getElementById('d-sender').textContent = `${t.senderLbl}: ${n.sender}`;
+  document.getElementById('d-metrics').textContent = `${t.degreeLbl}: ${n.degree} · ${t.crossLbl}: ${n.crossDegree}`;
+  document.getElementById('d-summary').textContent = tr.summary;
+
+  const noteEl = document.getElementById('d-note');
+  if (n.notableNote) {
+    noteEl.style.display = 'block';
+    noteEl.textContent = n.notableNote;
+  } else {
+    noteEl.style.display = 'none';
+  }
+
+  const artBtn = document.getElementById('d-article-btn');
+  const gmailBtn = document.getElementById('d-gmail-btn');
+  if (n.articleUrl) {
+    artBtn.href = n.articleUrl;
+    artBtn.textContent = t.openArticle;
+    gmailBtn.style.display = 'flex';
+    gmailBtn.href = n.gmailUrl || n.viewUrl;
+    gmailBtn.textContent = t.openGmail;
+  } else {
+    artBtn.href = n.gmailUrl || n.viewUrl;
+    artBtn.textContent = t.openFallback;
+    gmailBtn.style.display = 'none';
+  }
+
+  const relWrap = document.getElementById('d-related-wrap');
+  const relList = document.getElementById('d-related');
+  relList.innerHTML = '';
+  if (Array.isArray(n.relatedArticles) && n.relatedArticles.length > 0) {
+    relWrap.style.display = 'block';
+    n.relatedArticles.forEach(a => {
+      const link = document.createElement('a');
+      link.className = 'rel-link';
+      link.href = a.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `↗ ${a.title}`;
+      relList.appendChild(link);
+    });
+  } else {
+    relWrap.style.display = 'none';
+  }
+
+  const tagsEl = document.getElementById('d-tags');
+  tagsEl.innerHTML = '';
+  (n.entities || []).forEach(tag => {
+    const s = document.createElement('span');
+    s.className = 'tag';
+    s.textContent = tag;
+    tagsEl.appendChild(s);
+  });
+
+  const connEl = document.getElementById('d-connected');
+  connEl.innerHTML = '';
+  const neighbors = graph.edges
+    .filter(e => e.source === n.id || e.target === n.id)
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, 6);
+  neighbors.forEach(e => {
+    const otherId = e.source === n.id ? e.target : e.source;
+    const other = graph.nodes.find(x => x.id === otherId);
+    if (!other) return;
+    const d = document.createElement('div');
+    d.className = 'conn-item';
+    d.textContent = `[${other.date}] ${getNodeText(other).subject}`;
+    d.onclick = () => openDrawer(other);
+    connEl.appendChild(d);
+  });
+
+  document.getElementById('drawer').classList.add('open');
+  updateVisibility();
+}
+
+function updateLabels() {
+  const show = document.getElementById('toggle-labels').checked;
+  const v = new THREE.Vector3();
+  labelPool.forEach(({ el, node }) => {
+    if (!show || !nodeMatches(node)) { el.style.display = 'none'; return; }
+    v.set(node.x, node.y + 0.9, node.z);
+    v.project(camera);
+    if (v.z > 1) { el.style.display = 'none'; return; }
+    const x = (v.x * 0.5 + 0.5) * window.innerWidth;
+    const y = (-v.y * 0.5 + 0.5) * window.innerHeight;
+    if (x < -40 || x > window.innerWidth + 40 || y < -20 || y > window.innerHeight + 20) {
+      el.style.display = 'none'; return;
+    }
+    el.textContent = getNodeText(node).subject.slice(0, 26);
+    el.style.display = 'block';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+  });
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (!isDragging && document.getElementById('toggle-rotate').checked) {
+    targetSpherical.theta += 0.0014;
+  }
+  spherical.theta += (targetSpherical.theta - spherical.theta) * 0.08;
+  spherical.phi += (targetSpherical.phi - spherical.phi) * 0.08;
+  spherical.radius += (targetSpherical.radius - spherical.radius) * 0.08;
+
+  camera.position.set(
+    spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta),
+    spherical.radius * Math.cos(spherical.phi),
+    spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta)
+  );
+  camera.lookAt(0, 0, 0);
+  haloMeshes.forEach(h => { if (h.visible) h.lookAt(camera.position); });
+  updateLabels();
+  renderer.render(scene, camera);
+}
+
+async function boot() {
+  try {
+    if (DATA_MODE === 'fetch') {
+      const res = await fetch('./data/nodes.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      graph = await res.json();
+    } else {
+      graph = EMBEDDED_DATA;
+    }
+    initThree();
+  } catch (err) {
+    const b = document.getElementById('error-banner');
+    b.style.display = 'flex';
+    document.getElementById('error-text').textContent = 'data/nodes.json 파일을 불러오지 못했습니다. (' + err.message + ')';
+  }
+}
+boot();
+</script>
+</body>
+</html>
