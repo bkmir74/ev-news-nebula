@@ -10,7 +10,7 @@ EV·충전·배터리 뉴스와 뉴스레터를 3D 성운으로 보여주는 EVA
 - `index.html` — three.js 3D 뷰어. `./data.json` → raw GitHub `data.json` → `./data/nodes.json` 순서로 fetch하고, 모두 실패하면 파일 안에 임베디드된 데이터(2026-12-17 기준 142노드)로 폴백합니다. 검색(키워드·기업·날짜), 카테고리, 브리지/특이점 모드, 6개 국어 전환 포함.
 - `data.json` — 성운 데이터 정본. `{ meta, nodes[], edges[] }` 구조.
   - `meta`: 제목, dateRange, totalNodes, totalEdges, categories(색상·i18n), updatedAt 등
-  - `nodes[]`: id, date, sender, subject, summary, category, color, entities, x/y/z 좌표, degree/crossDegree, isBridge/isOutlier, articleUrl, gmailUrl, translations 등
+  - `nodes[]`: id, date, sender, subject, summary, category, color, entities, x/y/z 좌표, degree/crossDegree, isBridge/isOutlier, articleUrl, translations 등
   - `edges[]`: source, target, weight, cosine, shared(공유 엔티티), cross(교차 클러스터 여부)
 - `data/nodes.json` — 기존 Apps Script 자동화(`apps-script/Code.gs`) 호환용 사본. `data.json`과 동일 내용으로 함께 갱신합니다.
 - `SETUP_GUIDE.md`, `apps-script/` — 기존 설치·자동화 가이드와 Apps Script 수집기.
@@ -23,5 +23,7 @@ EV·충전·배터리 뉴스와 뉴스레터를 3D 성운으로 보여주는 EVA
 2. 만화 제작·게시 후 새 노드를 `data.json`에 추가하고 엣지·meta를 재계산합니다.
 3. `data.json`과 `data/nodes.json`(동일 내용)을 이 저장소 main에 push합니다.
 4. 소스로 쓴 Gmail 목록을 대표님께 보고하고, 휴지통 이동은 대표님 확인 후에만 합니다(초기 운영).
+
+링크 규칙(2026-12-18 대표님 지시): Gmail 원본 링크는 넣지 않습니다. 노드에는 직접 뉴스 링크(articleUrl/relatedArticles)만 남기고, gmailUrl·viewUrl·threadId는 공개 데이터에 포함하지 않습니다.
 
 수동 갱신 시에도 같은 규칙을 따릅니다: 데이터 파일만 교체하면 뷰어와 홈페이지 임베드에 자동 반영되며, `index.html`은 뷰어 로직이 바뀔 때만 수정합니다.
