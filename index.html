@@ -240,7 +240,13 @@
     <div class="section-title" id="lbl-controls">표시 옵션</div>
     <label class="toggle-row"><span id="opt-edges">연결선 표시</span><input type="checkbox" id="toggle-edges" checked></label>
     <label class="toggle-row"><span id="opt-cross">교차 클러스터만</span><input type="checkbox" id="toggle-cross"></label>
-    <label class="toggle-row"><span id="opt-labels">주요 라벨 표시</span><input type="checkbox" id="toggle-labels" checked></label>
+    <div style="margin:8px 0 2px;"><span id="opt-labels">기사 제목</span></div>
+    <div class="chip-grid" id="label-chips">
+      <button class="chip active" data-label="week">최근 1주일</button>
+      <button class="chip" data-label="major">굵직한 기사</button>
+      <button class="chip" data-label="all">전체 제목</button>
+      <button class="chip" data-label="hide">제목 숨기기</button>
+    </div>
     <label class="toggle-row"><span id="opt-rotate">자동 회전</span><input type="checkbox" id="toggle-rotate" checked></label>
     <label class="toggle-row"><span id="opt-direct">클릭 시 원문 바로 이동</span><input type="checkbox" id="toggle-direct"></label>
     <div class="range-wrap" style="margin-top:6px;">
@@ -411,6 +417,10 @@ let searchTerm = '';
 let selectedNode = null;
 let hoveredNode = null;
 let threshold = 0.15;
+let labelMode = 'week';
+let labelSet = new Set();
+let nodeWeight = new Map();
+let latestDate = '';
 
 let scene, camera, renderer, nodeGroup, edgeGroup, labelPool = [];
 let nodeMeshes = [], haloMeshes = [], edgeLines = [];
@@ -499,14 +509,39 @@ function nodeMatches(n) {
   return true;
 }
 
+function refreshLabelSet() {
+  labelSet = new Set();
+  if (labelMode === 'hide' || !graph) return;
+  if (searchTerm) {
+    graph.nodes.filter(n => nodeMatches(n))
+      .sort((a, b) => (nodeWeight.get(b.id) || 0) - (nodeWeight.get(a.id) || 0))
+      .slice(0, 80).forEach(n => labelSet.add(n.id));
+    return;
+  }
+  if (labelMode === 'week') {
+    const cut = new Date(latestDate + 'T00:00:00'); cut.setDate(cut.getDate() - 7);
+    const cutStr = cut.toISOString().slice(0, 10);
+    graph.nodes.forEach(n => { if (n.date >= cutStr) labelSet.add(n.id); });
+  } else if (labelMode === 'major') {
+    [...graph.nodes].sort((a, b) => (nodeWeight.get(b.id) || 0) - (nodeWeight.get(a.id) || 0))
+      .slice(0, 60).forEach(n => labelSet.add(n.id));
+    graph.nodes.forEach(n => { if (n.isBridge || n.isOutlier) labelSet.add(n.id); });
+  } else {
+    graph.nodes.forEach(n => labelSet.add(n.id));
+  }
+  labelPool.forEach(({ el, node }) => { el.textContent = getNodeText(node).subject.slice(0, 26); });
+}
+
 function updateVisibility() {
+  refreshLabelSet();
   const visSet = new Set();
   graph.nodes.forEach((n, i) => {
     const ok = nodeMatches(n);
     if (ok) visSet.add(n.id);
     if (nodeMeshes[i]) {
-      nodeMeshes[i].material.opacity = ok ? 0.96 : 0.1;
-      nodeMeshes[i].material.emissiveIntensity = ok ? (n.isBridge || n.isOutlier ? 0.75 : 0.42) : 0.05;
+      const emphasized = labelMode === 'all' || labelMode === 'hide' || searchTerm || labelSet.has(n.id) || n === selectedNode;
+      nodeMeshes[i].material.opacity = !ok ? 0.08 : (emphasized ? 0.96 : 0.38);
+      nodeMeshes[i].material.emissiveIntensity = !ok ? 0.04 : (emphasized ? (n.isBridge || n.isOutlier ? 0.75 : 0.42) : 0.14);
     }
     if (haloMeshes[i]) {
       haloMeshes[i].visible = ok && (n.isBridge || n.isOutlier || n === selectedNode);
@@ -795,7 +830,7 @@ function initThree() {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 400);
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
 
@@ -831,6 +866,11 @@ function initThree() {
 
   const idMap = new Map();
   graph.nodes.forEach(n => idMap.set(n.id, n));
+  graph.edges.forEach(e => {
+    nodeWeight.set(e.source, (nodeWeight.get(e.source) || 0) + (e.weight || 0));
+    nodeWeight.set(e.target, (nodeWeight.get(e.target) || 0) + (e.weight || 0));
+  });
+  latestDate = graph.nodes.reduce((m, n) => n.date > m ? n.date : m, '');
 
   // Edges
   graph.edges.forEach(edge => {
@@ -853,7 +893,7 @@ function initThree() {
   });
 
   // Nodes
-  const sphereGeo = new THREE.SphereGeometry(1, 20, 20);
+  const sphereGeo = new THREE.SphereGeometry(1, 14, 12);
   const ringGeo = new THREE.RingGeometry(1.45, 1.85, 24);
   const labelsLayer = document.getElementById('labels-layer');
 
@@ -884,7 +924,7 @@ function initThree() {
     nodeGroup.add(halo);
     haloMeshes.push(halo);
 
-    if (n.isBridge || n.isOutlier || n.hasDirectUrl) {
+    {
       const el = document.createElement('div');
       el.className = 'node-label';
       el.dataset.nodeId = n.id;
@@ -996,6 +1036,14 @@ function bindEvents(dom) {
       updateVisibility();
     };
   });
+  document.querySelectorAll('#label-chips .chip').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#label-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      labelMode = btn.dataset.label;
+      updateVisibility();
+    };
+  });
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
@@ -1004,7 +1052,7 @@ function bindEvents(dom) {
       applyLang();
     };
   });
-  ['toggle-edges', 'toggle-cross', 'toggle-labels'].forEach(id => {
+  ['toggle-edges', 'toggle-cross'].forEach(id => {
     document.getElementById(id).addEventListener('change', updateVisibility);
   });
   document.getElementById('thresh-slider').addEventListener('input', e => {
@@ -1099,10 +1147,16 @@ function openDrawer(n) {
 }
 
 function updateLabels() {
-  const show = document.getElementById('toggle-labels').checked;
+  if (labelMode === 'hide' || !camera) {
+    labelPool.forEach(({ el }) => { if (el.style.display !== 'none') el.style.display = 'none'; });
+    return;
+  }
   const v = new THREE.Vector3();
   labelPool.forEach(({ el, node }) => {
-    if (!show || !nodeMatches(node)) { el.style.display = 'none'; return; }
+    if ((!labelSet.has(node.id) && node !== selectedNode) || !nodeMatches(node)) {
+      if (el.style.display !== 'none') el.style.display = 'none';
+      return;
+    }
     v.set(node.x, node.y + 0.9, node.z);
     v.project(camera);
     if (v.z > 1) { el.style.display = 'none'; return; }
@@ -1111,7 +1165,6 @@ function updateLabels() {
     if (x < -40 || x > window.innerWidth + 40 || y < -20 || y > window.innerHeight + 20) {
       el.style.display = 'none'; return;
     }
-    el.textContent = getNodeText(node).subject.slice(0, 26);
     el.style.display = 'block';
     el.style.left = x + 'px';
     el.style.top = y + 'px';
