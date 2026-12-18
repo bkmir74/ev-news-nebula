@@ -195,6 +195,19 @@
   #alien-bubble.show { opacity: 1; transform: translate(-50%,-100%) scale(1); }
   #alien-bubble::after { content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
     border: 7px solid transparent; border-top-color: rgba(240,253,244,0.95); border-bottom: 0; }
+  #train-closeup { position: fixed; left: 50%; bottom: 26px; z-index: 12; width: min(430px, 86vw);
+    transform: translate(-50%, 24px) scale(0.82); opacity: 0; pointer-events: none;
+    transition: opacity .6s, transform .6s cubic-bezier(.2,1.4,.4,1);
+    border: 3px solid rgba(251,191,36,0.75); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.65), 0 0 44px rgba(251,191,36,0.25); background: #0f172a; }
+  #train-closeup.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #train-canvas { display: block; width: 100%; height: auto; }
+  #train-caption { padding: 9px 14px; font-size: 14px; font-weight: 700; color: #fde68a;
+    background: rgba(20,83,45,0.92); text-align: center; }
+  #train-sound { position: fixed; right: 16px; bottom: 16px; z-index: 12; cursor: pointer;
+    background: rgba(15,23,42,0.78); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.45);
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+  #train-sound:hover { border-color: #fbbf24; color: #fde68a; }
 </style>
 </head>
 <body>
@@ -825,6 +838,334 @@ function updateCosmic(now) {
   }
 }
 
+
+// ===== Galaxy Express: 999/666/777 trains crossing the nebula, with steam,
+// whistle + chug sounds (WebAudio, starts on first click), and a close-up
+// window where Maetel & Tetsuro notice the viewer and react.
+let galaxyTrain = null;
+function numberPlateTexture(num) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#111827'; g.beginPath(); g.roundRect(4, 4, 248, 120, 22); g.fill();
+  g.strokeStyle = '#fbbf24'; g.lineWidth = 7; g.stroke();
+  g.fillStyle = '#fde68a'; g.font = '900 76px Georgia, serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(num, 128, 68);
+  return new THREE.CanvasTexture(c);
+}
+function initGalaxyTrain() {
+  const train = new THREE.Group();
+  const black = new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.75, roughness: 0.35 });
+  const trim = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.8, roughness: 0.3 });
+  const carMat = new THREE.MeshStandardMaterial({ color: 0x14532d, metalness: 0.35, roughness: 0.45 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x374151, metalness: 0.6, roughness: 0.4 });
+  const winMat = new THREE.MeshBasicMaterial({ color: 0xfde68a });
+
+  // Locomotive
+  const loco = new THREE.Group();
+  const boiler = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 5.6, 18), black);
+  boiler.rotation.z = Math.PI / 2; boiler.position.set(1.2, 1.55, 0); loco.add(boiler);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.9, 2.5), black);
+  cab.position.set(-2.4, 1.95, 0); loco.add(cab);
+  const cabRoof = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.28, 2.9), roofMat);
+  cabRoof.position.set(-2.4, 3.55, 0); loco.add(cabRoof);
+  [-1.28, 1.28].forEach(z => {
+    const cabWin = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.0), winMat);
+    cabWin.position.set(-2.4, 2.6, z); if (z < 0) cabWin.rotation.y = Math.PI; loco.add(cabWin);
+  });
+  const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.26, 1.25, 14), black);
+  chimney.position.set(3.45, 3.05, 0); loco.add(chimney);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), trim);
+  dome.position.set(1.7, 2.65, 0); loco.add(dome);
+  const cow = new THREE.Mesh(new THREE.ConeGeometry(1.25, 1.7, 4), trim);
+  cow.rotation.z = -Math.PI / 2; cow.rotation.y = Math.PI / 4; cow.position.set(4.55, 0.75, 0); loco.add(cow);
+  const lamp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,240,200,1)', 'rgba(251,191,36,0.35)'),
+    transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  lamp.scale.set(3.4, 3.4, 1); lamp.position.set(4.25, 1.7, 0); loco.add(lamp);
+  const plateMat = new THREE.MeshBasicMaterial({ map: numberPlateTexture('999'), transparent: true });
+  [-1.07, 1.07].forEach(z => {
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.0), plateMat);
+    plate.position.set(0.9, 1.55, z); if (z < 0) plate.rotation.y = Math.PI; loco.add(plate);
+  });
+  train.add(loco);
+
+  const wheels = [];
+  function addWheel(parent, x, r) {
+    [-1.02, 1.02].forEach(z => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.18, 18),
+        new THREE.MeshStandardMaterial({ color: 0x7f1d1d, metalness: 0.6, roughness: 0.4 }));
+      w.rotation.x = Math.PI / 2; w.position.set(x, r, z); parent.add(w); wheels.push(w);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.32, r * 0.32, 0.24, 12), trim);
+      hub.rotation.x = Math.PI / 2; hub.position.set(x, r, z); parent.add(hub);
+    });
+  }
+  addWheel(loco, 3.1, 0.62); addWheel(loco, 1.2, 0.85); addWheel(loco, -1.1, 0.85); addWheel(loco, -2.9, 0.62);
+
+  // Passenger cars; middle car carries our two passengers in the window
+  for (let i = 0; i < 3; i++) {
+    const car = new THREE.Group();
+    const bodyC = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.5, 2.4), carMat);
+    bodyC.position.y = 1.95; car.add(bodyC);
+    const roof = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 6.5, 14, 1, false, 0, Math.PI), roofMat);
+    roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.position.y = 3.2; roof.scale.set(1, 1, 0.42); car.add(roof);
+    for (let k = 0; k < 5; k++) {
+      [-1.21, 1.21].forEach(z => {
+        const win = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 1.05), winMat);
+        win.position.set(-2.5 + k * 1.25, 2.25, z); if (z < 0) win.rotation.y = Math.PI; car.add(win);
+      });
+    }
+    if (i === 1) { // Maetel (blonde) & Tetsuro (cap) silhouettes in the window
+      [-1.24, 1.24].forEach(z => {
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+        hair.position.set(-0.45, 2.3, z); hair.scale.set(1, 1.5, 0.35); car.add(hair);
+        const face = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xffe4c7 }));
+        face.position.set(-0.45, 2.42, z + (z > 0 ? 0.05 : -0.05)); face.scale.set(1, 1.15, 0.35); car.add(face);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 8),
+          new THREE.MeshBasicMaterial({ color: 0x92400e }));
+        cap.position.set(0.55, 2.52, z); cap.scale.set(1.15, 0.62, 0.4); car.add(cap);
+        const boy = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xffd9b3 }));
+        boy.position.set(0.55, 2.3, z + (z > 0 ? 0.05 : -0.05)); boy.scale.set(1, 1.1, 0.35); car.add(boy);
+      });
+    }
+    addWheel(car, -2.3, 0.58); addWheel(car, 2.3, 0.58);
+    car.position.x = -8.6 - i * 7.3;
+    train.add(car);
+  }
+  train.visible = false;
+  scene.add(train);
+
+  // Steam puffs
+  const steamTex = glowTexture('rgba(255,255,255,0.85)', 'rgba(226,232,240,0.3)');
+  const steam = [];
+  for (let i = 0; i < 42; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, opacity: 0, depthWrite: false }));
+    sp.visible = false; scene.add(sp);
+    steam.push({ sp, life: Math.random() });
+  }
+
+  // Close-up overlay
+  const wrap = document.createElement('div');
+  wrap.id = 'train-closeup';
+  wrap.innerHTML = '<canvas id="train-canvas" width="680" height="440"></canvas><div id="train-caption"></div>';
+  document.body.appendChild(wrap);
+  const soundBtn = document.createElement('button');
+  soundBtn.id = 'train-sound'; soundBtn.textContent = '🔊 기차 소리';
+  document.body.appendChild(soundBtn);
+
+  galaxyTrain = { train, wheels, steam, plateMat, wrap, soundBtn,
+    canvas: wrap.querySelector('#train-canvas'), caption: wrap.querySelector('#train-caption'),
+    numbers: ['999', '666', '777', '555', '333'], passIdx: -1, audio: null, soundOn: true,
+    start: performance.now(), lastChug: 0, whistled: -1 };
+  soundBtn.onclick = () => {
+    galaxyTrain.soundOn = !galaxyTrain.soundOn;
+    soundBtn.textContent = galaxyTrain.soundOn ? '🔊 기차 소리' : '🔇 기차 소리';
+    if (galaxyTrain.soundOn) ensureTrainAudio();
+  };
+  window.addEventListener('pointerdown', ensureTrainAudio, { once: true });
+}
+function ensureTrainAudio() {
+  if (!galaxyTrain || galaxyTrain.audio) { if (galaxyTrain?.audio?.state === 'suspended') galaxyTrain.audio.resume(); return; }
+  try { galaxyTrain.audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* no audio */ }
+}
+function trainWhistle(vol) {
+  const gt = galaxyTrain; if (!gt?.audio || !gt.soundOn) return;
+  const ctx = gt.audio, t0 = ctx.currentTime;
+  [587.33, 739.99].forEach(f => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 0.94, t0);
+    o.frequency.exponentialRampToValueAtTime(f, t0 + 0.18);
+    const vib = ctx.createOscillator(), vg = ctx.createGain();
+    vib.frequency.value = 5.5; vg.gain.value = f * 0.006;
+    vib.connect(vg); vg.connect(o.frequency);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.16);
+    g.gain.setValueAtTime(vol, t0 + 0.85);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); vib.start(t0); o.stop(t0 + 1.55); vib.stop(t0 + 1.55);
+  });
+}
+function trainChug(vol) {
+  const gt = galaxyTrain; if (!gt?.audio || !gt.soundOn) return;
+  const ctx = gt.audio, t0 = ctx.currentTime;
+  const len = ctx.sampleRate * 0.16, buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 520;
+  const g = ctx.createGain(); g.gain.value = vol;
+  src.connect(filt); filt.connect(g); g.connect(ctx.destination); src.start(t0);
+}
+function drawPassengers(gt, phase, t) {
+  // phase 0..1 across the close-up; expressions: unaware -> notice -> greet -> shy/wink -> farewell
+  const g = gt.canvas.getContext('2d'), W = 680, H = 440;
+  g.clearRect(0, 0, W, H);
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1e293b'); bg.addColorStop(1, '#0f172a');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { // stars rushing past the window
+    const sx = ((i * 97 - t * 260) % W + W) % W, sy = (i * 53) % 190;
+    g.fillStyle = 'rgba(224,242,254,' + (0.35 + (i % 5) * 0.13) + ')';
+    g.beginPath(); g.arc(sx, sy, 1.6, 0, 7); g.fill();
+  }
+  g.fillStyle = '#14532d'; g.fillRect(0, 330, W, 110);           // car wall below window
+  g.fillStyle = '#fbbf24'; g.fillRect(0, 326, W, 5);
+  const stage = phase < 0.16 ? 0 : phase < 0.34 ? 1 : phase < 0.62 ? 2 : phase < 0.82 ? 3 : 4;
+  const bob = Math.sin(t * 9) * 3;
+  const lookX = stage === 0 ? -14 : 0;
+
+  // --- Maetel: long blonde hair, black fur hat & coat ---
+  const mx = 215, my = 205 + bob;
+  g.fillStyle = '#fde68a';                                        // hair mass
+  g.beginPath(); g.ellipse(mx, my + 78, 86, 150, 0, 0, 7); g.fill();
+  g.fillStyle = '#111827';                                        // coat
+  g.beginPath(); g.ellipse(mx, my + 205, 105, 95, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#ffe4c7';                                        // face
+  g.beginPath(); g.ellipse(mx, my, 56, 68, 0, 0, 7); g.fill();
+  g.fillStyle = '#fde68a';                                        // fringe
+  g.beginPath(); g.ellipse(mx, my - 46, 58, 34, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#111827';                                        // fur hat
+  g.beginPath(); g.ellipse(mx, my - 72, 66, 30, 0, Math.PI, 0); g.fill();
+  g.fillRect(mx - 66, my - 76, 132, 16);
+  g.fillStyle = 'rgba(255,255,255,0.25)';
+  for (let i = 0; i < 9; i++) g.fillRect(mx - 60 + i * 15, my - 78, 3, 18);
+  const eye = (x, y, mode) => {
+    g.strokeStyle = '#1f2937'; g.lineWidth = 4; g.lineCap = 'round';
+    if (mode === 'closed' || mode === 'wink') {
+      g.beginPath(); g.arc(x, y - 4, 11, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    } else {
+      g.fillStyle = '#1f2937';
+      g.beginPath(); g.ellipse(x + lookX * 0.35, y, mode === 'wide' ? 8 : 6.5, mode === 'wide' ? 13 : 11, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x + lookX * 0.35 + 2.5, y - 4, 2.6, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(x - 11, y - 9); g.lineTo(x - 15, y - 14); g.stroke(); // lash
+    }
+  };
+  eye(mx - 24, my + 2, stage === 1 ? 'wide' : stage === 3 ? 'wink' : 'open');
+  eye(mx + 24, my + 2, stage === 1 ? 'wide' : 'open');
+  g.strokeStyle = '#92400e'; g.lineWidth = 3;                     // brows
+  const browY = stage === 1 ? my - 30 : my - 22;
+  g.beginPath(); g.moveTo(mx - 36, browY + 4); g.quadraticCurveTo(mx - 24, browY - 4, mx - 12, browY + 3); g.stroke();
+  g.beginPath(); g.moveTo(mx + 12, browY + 3); g.quadraticCurveTo(mx + 24, browY - 4, mx + 36, browY + 4); g.stroke();
+  g.strokeStyle = '#be123c'; g.lineWidth = 4;                     // mouth
+  g.beginPath();
+  if (stage === 1) g.arc(mx, my + 40, 8, 0, 7);
+  else if (stage === 0) { g.moveTo(mx - 10, my + 42); g.quadraticCurveTo(mx, my + 47, mx + 10, my + 42); }
+  else g.arc(mx, my + 30, 16, 0.15 * Math.PI, 0.85 * Math.PI);
+  g.stroke();
+  if (stage >= 2) {                                               // blush
+    g.fillStyle = 'rgba(244,114,182,0.5)';
+    g.beginPath(); g.ellipse(mx - 42, my + 28, 13, 8, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(mx + 42, my + 28, 13, 8, 0, 0, 7); g.fill();
+  }
+  if (stage === 2 || stage === 4) {                               // waving arm
+    const wa = Math.sin(t * 10) * 0.5;
+    g.strokeStyle = '#111827'; g.lineWidth = 26;
+    g.beginPath(); g.moveTo(mx + 78, my + 150);
+    g.lineTo(mx + 128 + Math.sin(wa) * 26, my + 52 + Math.cos(wa) * 8); g.stroke();
+    g.fillStyle = '#ffe4c7';
+    g.beginPath(); g.arc(mx + 132 + Math.sin(wa) * 30, my + 44 + Math.cos(wa) * 8, 16, 0, 7); g.fill();
+  }
+
+  // --- Tetsuro: cap, round face, big reactions ---
+  const tx = 465, ty = 238 + bob * 1.3;
+  g.fillStyle = '#7c2d12';                                        // jacket
+  g.beginPath(); g.ellipse(tx, ty + 180, 92, 88, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#ffd9b3';                                        // face
+  g.beginPath(); g.ellipse(tx, ty, 60, 62, 0, 0, 7); g.fill();
+  g.fillStyle = '#78350f';                                        // hair under cap
+  g.beginPath(); g.ellipse(tx, ty - 34, 60, 30, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#92400e';                                        // cap
+  g.beginPath(); g.ellipse(tx, ty - 52, 64, 34, 0, Math.PI, 0); g.fill();
+  g.beginPath(); g.ellipse(tx + 30, ty - 46, 52, 13, 0.12, 0, 7); g.fill(); // brim
+  g.fillStyle = '#fbbf24'; g.beginPath(); g.arc(tx, ty - 66, 7, 0, 7); g.fill();
+  const tEye = (x, mode) => {
+    g.strokeStyle = '#1f2937'; g.lineWidth = 4.5; g.lineCap = 'round';
+    if (mode === 'happy') { g.beginPath(); g.arc(x, ty - 2, 12, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
+    else {
+      g.fillStyle = '#1f2937';
+      g.beginPath(); g.ellipse(x + lookX * 0.4, ty + 4, mode === 'wide' ? 9 : 7, mode === 'wide' ? 14 : 11, 0, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x + lookX * 0.4 + 3, ty, 3, 0, 7); g.fill();
+    }
+  };
+  tEye(tx - 25, stage === 1 ? 'wide' : stage >= 2 ? 'happy' : 'open');
+  tEye(tx + 25, stage === 1 ? 'wide' : stage >= 2 ? 'happy' : 'open');
+  g.fillStyle = 'rgba(251,146,60,0.55)';                          // cheeks
+  g.beginPath(); g.ellipse(tx - 44, ty + 30, 14, 9, 0, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(tx + 44, ty + 30, 14, 9, 0, 0, 7); g.fill();
+  g.strokeStyle = '#7c2d12'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath();
+  if (stage === 1) g.arc(tx, ty + 44, 11, 0, 7);
+  else if (stage >= 2) { g.arc(tx, ty + 26, 24, 0.1 * Math.PI, 0.9 * Math.PI); }
+  else { g.moveTo(tx - 12, ty + 42); g.quadraticCurveTo(tx, ty + 48, tx + 12, ty + 42); }
+  g.stroke();
+  if (stage >= 2) {                                               // both arms up / waving
+    const wa = Math.sin(t * 11) * 0.45;
+    g.strokeStyle = '#7c2d12'; g.lineWidth = 24;
+    g.beginPath(); g.moveTo(tx + 70, ty + 130);
+    g.lineTo(tx + 122 + Math.sin(wa) * 24, ty + 30); g.stroke();
+    g.fillStyle = '#ffd9b3';
+    g.beginPath(); g.arc(tx + 126 + Math.sin(wa) * 28, ty + 22, 15, 0, 7); g.fill();
+  }
+  if (stage === 1) {                                              // surprise marks
+    g.fillStyle = '#fde68a'; g.font = '900 54px sans-serif'; g.textAlign = 'center';
+    g.fillText('!', mx + 92, my - 66); g.fillText('!', tx - 92, ty - 58);
+  }
+  if (stage === 3) {                                              // hearts
+    g.fillStyle = '#f472b6'; g.font = '34px sans-serif'; g.textAlign = 'center';
+    const hy = Math.sin(t * 3) * 8;
+    g.fillText('♥', mx + 96, my - 40 + hy); g.fillText('♥', tx - 96, ty - 30 - hy);
+  }
+  const lines = ['메텔: 다음 역은… 안드로메다예요.', '철이: 어…? 누가 보고 있어!',
+    '메텔: 대표님, 안녕하세요. 철이: 와아, 대표님이다!', '철이: 전기차 성운, 진짜 멋져요!',
+    '메텔: 또 만나요, 대표님. 철이: 빠이빠이~!'];
+  if (gt.caption.textContent !== lines[stage]) gt.caption.textContent = lines[stage];
+}
+function updateGalaxyTrain(now) {
+  const gt = galaxyTrain; if (!gt) return;
+  const t = (now - gt.start) / 1000;
+  const period = 36, dur = 16, ph = t % period;
+  if (ph > dur) { gt.train.visible = false; gt.wrap.classList.remove('show'); return; }
+  const p = ph / dur;
+  const passIdx = Math.floor(t / period);
+  if (passIdx !== gt.passIdx) {
+    gt.passIdx = passIdx;
+    gt.plateMat.map = numberPlateTexture(gt.numbers[passIdx % gt.numbers.length]);
+    gt.plateMat.needsUpdate = true;
+    gt.whistled = -1;
+  }
+  gt.train.visible = true;
+  const x = -118 + p * 236;
+  gt.train.position.set(x, 10 + Math.sin(p * Math.PI) * 7, -42 + Math.cos(p * Math.PI) * 8);
+  gt.train.rotation.z = Math.cos(p * Math.PI) * 0.045;
+  gt.train.rotation.y = Math.sin(p * Math.PI) * -0.06;
+  gt.wheels.forEach(w => { w.rotation.y += 0.16; });
+
+  // steam from chimney (loco front)
+  gt.steam.forEach((s, i) => {
+    s.life += 0.011 + (i % 5) * 0.0012;
+    if (s.life > 1) s.life = 0;
+    const l = s.life;
+    s.sp.visible = true;
+    s.sp.position.set(x + 3.45 - l * 13, gt.train.position.y + 3.9 + l * 4.6, gt.train.position.z + Math.sin(i * 2.4) * l * 1.6);
+    const sc = 1.1 + l * 4.6; s.sp.scale.set(sc, sc * 0.8, 1);
+    s.sp.material.opacity = 0.5 * (1 - l) * Math.min(1, p * 6) * Math.min(1, (1 - p) * 6);
+  });
+
+  // sounds: whistle at entry & mid-pass, chug-chug rhythm
+  const vol = Math.sin(Math.min(1, Math.max(0, p)) * Math.PI);
+  if (gt.whistled < 0 && p > 0.03) { gt.whistled = 0; trainWhistle(0.05 + vol * 0.05); }
+  if (gt.whistled === 0 && p > 0.52) { gt.whistled = 1; trainWhistle(0.04 + vol * 0.045); }
+  if (t - gt.lastChug > 0.34) { gt.lastChug = t; trainChug(0.02 + vol * 0.075); }
+
+  // close-up window while the middle car crosses the centre
+  if (p > 0.30 && p < 0.78) {
+    gt.wrap.classList.add('show');
+    drawPassengers(gt, (p - 0.30) / 0.48, t);
+  } else gt.wrap.classList.remove('show');
+}
+
 function initThree() {
   const container = document.getElementById('canvas-container');
   scene = new THREE.Scene();
@@ -858,6 +1199,7 @@ function initThree() {
   const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.35, transparent: true, opacity: 0.48 });
   scene.add(new THREE.Points(starGeo, starMat));
   initCosmic();
+  initGalaxyTrain();
 
   edgeGroup = new THREE.Group();
   nodeGroup = new THREE.Group();
@@ -1188,6 +1530,7 @@ function animate() {
   camera.lookAt(0, 0, 0);
   haloMeshes.forEach(h => { if (h.visible) h.lookAt(camera.position); });
   updateCosmic(performance.now());
+  updateGalaxyTrain(performance.now());
   updateLabels();
   renderer.render(scene, camera);
 }
