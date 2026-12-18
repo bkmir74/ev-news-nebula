@@ -7,7 +7,7 @@ EV·충전·배터리 뉴스와 뉴스레터를 3D 성운으로 보여주는 EVA
 
 ## 구성
 
-- `index.html` — three.js 3D 뷰어. `./data.json` → raw GitHub `data.json` → `./data/nodes.json` 순서로 fetch하고, 모두 실패하면 파일 안에 임베디드된 데이터(2026-12-17 기준 142노드)로 폴백합니다. 검색(키워드·기업·날짜), 카테고리, 브리지/특이점 모드, 6개 국어 전환 포함.
+- `index.html` — three.js 3D 뷰어. `./data.json` → raw GitHub `data.json` → `./data/nodes.json` 순서로 fetch하고, 데이터가 커져(731노드, 약 2.7MB) 임베디드 폴백은 제거했고, 세 경로 모두 실패하면 오류를 표시합니다. 검색(키워드·기업·날짜), 카테고리, 브리지/특이점 모드, 6개 국어 전환 포함.
 - `data.json` — 성운 데이터 정본. `{ meta, nodes[], edges[] }` 구조.
   - `meta`: 제목, dateRange, totalNodes, totalEdges, categories(색상·i18n), updatedAt 등
   - `nodes[]`: id, date, sender, subject, summary, category, color, entities, x/y/z 좌표, degree/crossDegree, isBridge/isOutlier, articleUrl, translations 등
@@ -27,3 +27,8 @@ EV·충전·배터리 뉴스와 뉴스레터를 3D 성운으로 보여주는 EVA
 링크 규칙(2026-12-18 대표님 지시): Gmail 원본 링크는 넣지 않습니다. 노드에는 직접 뉴스 링크(articleUrl/relatedArticles)만 남기고, gmailUrl·viewUrl·threadId는 공개 데이터에 포함하지 않습니다.
 
 수동 갱신 시에도 같은 규칙을 따릅니다: 데이터 파일만 교체하면 뷰어와 홈페이지 임베드에 자동 반영되며, `index.html`은 뷰어 로직이 바뀔 때만 수정합니다.
+
+## 데이터 현황
+
+- 2026-12-18: 최근 6개월(2026-07-01~) Google Alerts 729건을 읽어 기존 142노드와 합쳤습니다(중복 140건 제외, 신규 589노드). 총 731노드, 4,129개 연결선, 직접 뉴스 링크 보유 609노드. 소스 메일 휴지통 이동은 대표님 확인 후에만 합니다.
+- 다음 확장 후보: 2026년 상반기(약 758건) → 2025년(약 1,501건) → 2019~2024년 순으로 거슬러 올라갑니다.
