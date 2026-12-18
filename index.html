@@ -188,6 +188,13 @@
     .hud-stats { display: none; }
     .hint-bar { display: none; }
   }
+  #alien-bubble { position: fixed; z-index: 9; transform: translate(-50%,-100%) scale(0.8); opacity: 0;
+    background: rgba(240,253,244,0.95); color: #14532d; font-size: 13px; font-weight: 700;
+    padding: 7px 13px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(74,222,128,0.45); transition: opacity .35s, transform .35s; }
+  #alien-bubble.show { opacity: 1; transform: translate(-50%,-100%) scale(1); }
+  #alien-bubble::after { content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+    border: 7px solid transparent; border-top-color: rgba(240,253,244,0.95); border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -514,6 +521,275 @@ function updateVisibility() {
   updateLabels();
 }
 
+
+// ===== Cosmic background: nebula clouds, milky way, spaceship, alien UFO,
+// comet, and a planet that ages, collapses into a black hole, swallows
+// nearby planets, then vanishes and is reborn. Pure decoration, low cost.
+let cosmic = null;
+function glowTexture(inner, outer) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, inner); grad.addColorStop(0.4, outer); grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+function initCosmic() {
+  const group = new THREE.Group(); scene.add(group);
+  const softTex = glowTexture('rgba(255,255,255,0.9)', 'rgba(255,255,255,0.25)');
+
+  // Nebula clouds (big soft sprites, far away)
+  const nebColors = [0x7c3aed, 0x2563eb, 0x0891b2, 0xdb2777, 0x4f46e5, 0x0d9488];
+  const clouds = [];
+  for (let i = 0; i < 16; i++) {
+    const mat = new THREE.SpriteMaterial({ map: softTex, color: nebColors[i % nebColors.length],
+      transparent: true, opacity: 0.10 + Math.random() * 0.10, depthWrite: false, blending: THREE.AdditiveBlending });
+    const sp = new THREE.Sprite(mat);
+    const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), r = 120 + Math.random() * 60;
+    sp.position.set(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th));
+    const s = 70 + Math.random() * 90; sp.scale.set(s, s * 0.62, 1);
+    sp.material.rotation = Math.random() * Math.PI;
+    group.add(sp); clouds.push({ sp, rot: (Math.random() - 0.5) * 0.0006, baseO: mat.opacity, ph: Math.random() * 6.28 });
+  }
+
+  // Milky-way band: dense faint points along a tilted plane
+  const mwCount = 2600, mwPos = new Float32Array(mwCount * 3), mwCol = new Float32Array(mwCount * 3);
+  const tilt = new THREE.Matrix4().makeRotationZ(0.55).multiply(new THREE.Matrix4().makeRotationX(0.35));
+  const tmpC = new THREE.Color();
+  for (let i = 0; i < mwCount; i++) {
+    const a = Math.random() * Math.PI * 2, r = 105 + Math.random() * 55;
+    const v = new THREE.Vector3(Math.cos(a) * r, (Math.random() + Math.random() - 1) * 9, Math.sin(a) * r).applyMatrix4(tilt);
+    mwPos.set([v.x, v.y, v.z], i * 3);
+    tmpC.setHSL(0.62 + Math.random() * 0.12, 0.55, 0.55 + Math.random() * 0.35);
+    mwCol.set([tmpC.r, tmpC.g, tmpC.b], i * 3);
+  }
+  const mwGeo = new THREE.BufferGeometry();
+  mwGeo.setAttribute('position', new THREE.BufferAttribute(mwPos, 3));
+  mwGeo.setAttribute('color', new THREE.BufferAttribute(mwCol, 3));
+  const milkyWay = new THREE.Points(mwGeo, new THREE.PointsMaterial({ size: 0.55, vertexColors: true,
+    transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  group.add(milkyWay);
+
+  // Twinkling bright stars
+  const twCount = 420, twPos = new Float32Array(twCount * 3);
+  for (let i = 0; i < twCount; i++) {
+    const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), r = 95 + Math.random() * 70;
+    twPos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3);
+  }
+  const twGeo = new THREE.BufferGeometry();
+  twGeo.setAttribute('position', new THREE.BufferAttribute(twPos, 3));
+  const twinkle = new THREE.Points(twGeo, new THREE.PointsMaterial({ map: softTex, color: 0xe0f2fe, size: 1.5,
+    transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
+  group.add(twinkle);
+
+  // --- Spaceship (passes every ~30s) ---
+  const ship = new THREE.Group();
+  const hullMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.25 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 4.6, 14), hullMat);
+  body.rotation.z = Math.PI / 2; ship.add(body);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.7, 14), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.3, emissive: 0x0c4a6e }));
+  nose.rotation.z = -Math.PI / 2; nose.position.x = 3.1; ship.add(nose);
+  [-1, 1].forEach(sgn => {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 2.3), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7, roughness: 0.35 }));
+    wing.position.set(-1.5, 0, sgn * 1.35); wing.rotation.y = sgn * 0.35; ship.add(wing);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10),
+      new THREE.MeshBasicMaterial({ color: sgn > 0 ? 0x22c55e : 0xef4444 }));
+    tip.position.set(-1.9, 0.05, sgn * 2.45); ship.add(tip);
+  });
+  for (let i = 0; i < 5; i++) {
+    const win = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+    win.position.set(-1 + i * 0.75, 0.42, 0.42); ship.add(win);
+  }
+  const engine = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0x38bdf8, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending }));
+  engine.position.x = -2.9; engine.scale.set(2.6, 1.5, 1); ship.add(engine);
+  ship.visible = false; group.add(ship);
+
+  // --- Alien UFO (passes every ~48s, waves and greets) ---
+  const ufo = new THREE.Group();
+  const saucer = new THREE.Mesh(new THREE.SphereGeometry(2.1, 24, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 }));
+  saucer.scale.y = 0.32; ufo.add(saucer);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.05, 20, 14),
+    new THREE.MeshStandardMaterial({ color: 0xa5f3fc, transparent: true, opacity: 0.35, roughness: 0.1, metalness: 0.1 }));
+  dome.position.y = 0.45; ufo.add(dome);
+  const alien = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 18, 14), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.5, emissive: 0x14532d, emissiveIntensity: 0.5 }));
+  head.scale.set(1, 1.18, 0.92); alien.add(head);
+  [-0.22, 0.22].forEach(x => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), new THREE.MeshBasicMaterial({ color: 0x111827 }));
+    eye.position.set(x, 0.08, 0.47); eye.scale.set(1, 1.5, 0.5); eye.rotation.z = x > 0 ? -0.4 : 0.4; alien.add(eye);
+  });
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.85, 8), new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.5 }));
+  arm.position.set(0.62, 0.15, 0.1); alien.add(arm);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), new THREE.MeshStandardMaterial({ color: 0x86efac }));
+  hand.position.y = 0.48; arm.add(hand);
+  alien.position.y = 0.55; ufo.add(alien);
+  const ufoLights = [];
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+    bulb.position.set(Math.cos(a) * 1.95, -0.18, Math.sin(a) * 1.95); ufo.add(bulb); ufoLights.push(bulb);
+  }
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(1.5, 4.5, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xa5f3fc, transparent: true, opacity: 0.10, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  beam.position.y = -2.6; ufo.add(beam);
+  ufo.visible = false; group.add(ufo);
+  const bubble = document.createElement('div');
+  bubble.id = 'alien-bubble'; bubble.textContent = '안녕하세요, 대표님!';
+  document.body.appendChild(bubble);
+
+  // --- Comet (streaks every ~19s) ---
+  const comet = new THREE.Group();
+  const cometHead = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xe0f2fe, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending }));
+  cometHead.scale.set(3.2, 3.2, 1); comet.add(cometHead);
+  const tailCount = 90, tailPos = new Float32Array(tailCount * 3);
+  const tailGeo = new THREE.BufferGeometry();
+  tailGeo.setAttribute('position', new THREE.BufferAttribute(tailPos, 3));
+  const tail = new THREE.Points(tailGeo, new THREE.PointsMaterial({ map: softTex, color: 0x7dd3fc, size: 1.1, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+  comet.add(tail); comet.visible = false; group.add(comet);
+
+  // --- Aging planet -> black hole cycle (90s) ---
+  const stage = new THREE.Group(); stage.position.set(-58, 30, -78); group.add(stage);
+  const planetMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.65, metalness: 0.05, emissive: 0x082f49, emissiveIntensity: 0.6 });
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(5, 36, 26), planetMat); stage.add(planet);
+  const cracks = new THREE.Mesh(new THREE.SphereGeometry(5.04, 18, 12),
+    new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0 }));
+  stage.add(cracks);
+  const atmo = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0x38bdf8, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
+  atmo.scale.set(17, 17, 1); stage.add(atmo);
+  const hole = new THREE.Group(); hole.visible = false; stage.add(hole);
+  hole.add(new THREE.Mesh(new THREE.SphereGeometry(2.6, 28, 20), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+  const disk = new THREE.Mesh(new THREE.RingGeometry(3.1, 7.6, 48),
+    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  disk.rotation.x = Math.PI / 2.35; hole.add(disk);
+  const disk2 = new THREE.Mesh(new THREE.RingGeometry(2.75, 4.6, 48),
+    new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  disk2.rotation.x = Math.PI / 2.35; hole.add(disk2);
+  const photon = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xfbbf24, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }));
+  photon.scale.set(13, 13, 1); hole.add(photon);
+  const victims = [];
+  const victimColors = [0xf472b6, 0xa78bfa, 0x34d399, 0xfbbf24, 0x60a5fa];
+  for (let i = 0; i < 5; i++) {
+    const v = new THREE.Mesh(new THREE.SphereGeometry(0.85 + i * 0.14, 18, 14),
+      new THREE.MeshStandardMaterial({ color: victimColors[i], roughness: 0.55, emissive: victimColors[i], emissiveIntensity: 0.25 }));
+    stage.add(v); victims.push({ mesh: v, angle: i / 5 * Math.PI * 2, radius: 13 + i * 2.6, speed: 0.25 + i * 0.05, tilt: (i - 2) * 0.14 });
+  }
+
+  cosmic = { group, clouds, milkyWay, twinkle, ship, engine, ufo, alien, arm, ufoLights, bubble,
+             comet, tailPos, tailGeo, stage, planet, planetMat, cracks, atmo, hole, disk, disk2, victims,
+             greetings: ['안녕하세요, 대표님!', 'EV 뉴스 보러 왔어요!', '충전은 잘 되고 있나요?', '지구의 전기차, 멋져요!', '또 만나요!'],
+             greetIdx: 0, start: performance.now() };
+}
+function cosmicFly(obj, t, period, dur, yBase, zBase, arc) {
+  const ph = (t % period);
+  if (ph > dur) { obj.visible = false; return -1; }
+  const p = ph / dur;
+  obj.visible = true;
+  obj.position.set(-95 + p * 190, yBase + Math.sin(p * Math.PI) * arc, zBase + Math.cos(p * Math.PI * 2) * 6);
+  return p;
+}
+function updateCosmic(now) {
+  if (!cosmic) return;
+  const t = (now - cosmic.start) / 1000;
+  cosmic.clouds.forEach(c => { c.sp.material.rotation += c.rot; c.sp.material.opacity = c.baseO * (0.8 + 0.25 * Math.sin(t * 0.14 + c.ph)); });
+  cosmic.milkyWay.rotation.y = t * 0.0022;
+  cosmic.twinkle.material.opacity = 0.55 + 0.35 * Math.sin(t * 1.7);
+  cosmic.twinkle.rotation.y = t * 0.0012;
+
+  // Spaceship pass
+  const sp = cosmicFly(cosmic.ship, t + 6, 30, 11, 17, -46, 9);
+  if (sp >= 0) {
+    cosmic.ship.rotation.z = Math.sin(sp * Math.PI) * 0.12;
+    cosmic.ship.rotation.y = Math.sin(sp * Math.PI * 2) * 0.15;
+    cosmic.engine.material.opacity = 0.75 + 0.25 * Math.sin(t * 22);
+    const es = 2.3 + Math.sin(t * 22) * 0.5; cosmic.engine.scale.set(es, es * 0.58, 1);
+  }
+
+  // Alien UFO pass + greeting bubble
+  const up = cosmicFly(cosmic.ufo, t + 20, 48, 15, 24, -40, 6);
+  if (up >= 0) {
+    cosmic.ufo.rotation.z = Math.sin(t * 1.6) * 0.08;
+    cosmic.alien.position.y = 0.55 + Math.sin(t * 2.4) * 0.07;
+    cosmic.arm.rotation.z = -2.2 + Math.sin(t * 7) * 0.55; // waving
+    cosmic.ufoLights.forEach((b, i) => { b.material.color.setHex(Math.floor(t * 3 + i) % 2 ? 0xfbbf24 : 0x38bdf8); });
+    const showBubble = up > 0.22 && up < 0.82;
+    if (showBubble) {
+      if (!cosmic.bubble.classList.contains('show')) {
+        cosmic.bubble.textContent = cosmic.greetings[cosmic.greetIdx++ % cosmic.greetings.length];
+      }
+      const v = cosmic.ufo.position.clone().project(camera);
+      cosmic.bubble.style.left = ((v.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+      cosmic.bubble.style.top = ((-v.y * 0.5 + 0.5) * window.innerHeight - 64) + 'px';
+      cosmic.bubble.classList.add('show');
+    } else cosmic.bubble.classList.remove('show');
+  } else cosmic.bubble.classList.remove('show');
+
+  // Comet streak
+  const cp = cosmicFly(cosmic.comet, t + 3, 19, 4.2, 34, -58, -16);
+  if (cp >= 0) {
+    for (let i = 0; i < 90; i++) {
+      const back = i * 0.42;
+      cosmic.tailPos[i * 3] = -back;
+      cosmic.tailPos[i * 3 + 1] = back * 0.36 + Math.sin(i * 0.7 + t * 9) * 0.14 * (i / 90);
+      cosmic.tailPos[i * 3 + 2] = Math.cos(i * 0.5 + t * 7) * 0.2 * (i / 90);
+    }
+    cosmic.tailGeo.attributes.position.needsUpdate = true;
+    cosmic.comet.children[0].material.opacity = Math.sin(cp * Math.PI);
+  }
+
+  // Planet aging -> black hole -> swallow -> vanish -> reborn (90s cycle)
+  const cyc = t % 90;
+  const young = new THREE.Color(0x38bdf8), old = new THREE.Color(0xb45309), dying = new THREE.Color(0x7f1d1d);
+  if (cyc < 46) { // aging
+    const p = cyc / 46;
+    cosmic.planet.visible = true; cosmic.hole.visible = false;
+    cosmic.planetMat.color.copy(young).lerp(p < 0.6 ? old : dying, p < 0.6 ? p / 0.6 : (p - 0.6) / 0.4);
+    cosmic.planetMat.emissive.copy(new THREE.Color(0x082f49)).lerp(new THREE.Color(0x7c2d12), p);
+    cosmic.cracks.material.opacity = Math.max(0, p - 0.45) * 1.1;
+    cosmic.atmo.material.color.copy(cosmic.planetMat.color);
+    cosmic.atmo.material.opacity = 0.5 * (1 - p * 0.75);
+    cosmic.planet.scale.setScalar(1 - p * 0.16);
+    cosmic.planet.rotation.y = t * 0.05;
+    cosmic.victims.forEach(v => {
+      v.angle += 0.0035 * v.speed * 4;
+      v.mesh.visible = true; v.mesh.scale.setScalar(1);
+      v.mesh.position.set(Math.cos(v.angle) * v.radius, Math.sin(v.angle) * v.radius * v.tilt, Math.sin(v.angle) * v.radius * 0.55);
+    });
+  } else if (cyc < 50) { // collapse flash
+    const p = (cyc - 46) / 4;
+    cosmic.planet.visible = p < 0.55; cosmic.hole.visible = p >= 0.35;
+    cosmic.planet.scale.setScalar(Math.max(0.05, 0.84 * (1 - p * 1.5)));
+    cosmic.atmo.material.opacity = 0.12 + Math.sin(p * Math.PI) * 0.85;
+    cosmic.atmo.material.color.setHex(0xfde68a);
+    cosmic.cracks.material.opacity = 0.6 * (1 - p);
+  } else if (cyc < 78) { // black hole swallows nearby planets
+    const p = (cyc - 50) / 28;
+    cosmic.planet.visible = false; cosmic.hole.visible = true;
+    cosmic.atmo.material.opacity = 0;
+    cosmic.disk.rotation.z = t * 1.9; cosmic.disk2.rotation.z = -t * 2.7;
+    cosmic.hole.scale.setScalar(0.7 + Math.min(1, p * 2.2) * 0.45);
+    cosmic.victims.forEach((v, i) => {
+      const start = i * 0.15, local = (p - start) / 0.55;
+      if (local < 0) { // still orbiting, getting pulled
+        v.angle += 0.006 * v.speed * 4;
+        v.mesh.position.set(Math.cos(v.angle) * v.radius, Math.sin(v.angle) * v.radius * v.tilt, Math.sin(v.angle) * v.radius * 0.55);
+      } else if (local < 1) { // spiralling in, stretching
+        v.angle += 0.02 + local * 0.09;
+        const r = v.radius * (1 - local * local);
+        v.mesh.position.set(Math.cos(v.angle) * r, Math.sin(v.angle) * r * v.tilt * (1 - local), Math.sin(v.angle) * r * 0.55);
+        v.mesh.scale.set(1 + local * 1.6, Math.max(0.15, 1 - local * 0.8), Math.max(0.15, 1 - local * 0.8));
+        v.mesh.rotation.y = v.angle;
+      } else v.mesh.visible = false;
+    });
+  } else { // hole evaporates, then rebirth next cycle
+    const p = (cyc - 78) / 12;
+    cosmic.hole.visible = p < 0.8;
+    cosmic.hole.scale.setScalar(Math.max(0.01, 1.15 * (1 - p)));
+    cosmic.disk.rotation.z = t * 2.6; cosmic.disk2.rotation.z = -t * 3.4;
+    cosmic.victims.forEach(v => { v.mesh.visible = false; });
+    if (p >= 0.8) { cosmic.planet.visible = true; cosmic.planet.scale.setScalar(0.2 + (p - 0.8) * 4); cosmic.planetMat.color.copy(young); cosmic.cracks.material.opacity = 0; }
+  }
+}
+
 function initThree() {
   const container = document.getElementById('canvas-container');
   scene = new THREE.Scene();
@@ -546,6 +822,7 @@ function initThree() {
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
   const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.35, transparent: true, opacity: 0.48 });
   scene.add(new THREE.Points(starGeo, starMat));
+  initCosmic();
 
   edgeGroup = new THREE.Group();
   nodeGroup = new THREE.Group();
@@ -857,6 +1134,7 @@ function animate() {
   );
   camera.lookAt(0, 0, 0);
   haloMeshes.forEach(h => { if (h.visible) h.lookAt(camera.position); });
+  updateCosmic(performance.now());
   updateLabels();
   renderer.render(scene, camera);
 }
