@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="nebula-version" content="1797651017">
+<meta name="nebula-version" content="1797651478">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EV·충전·배터리 3D 지식 성운</title>
@@ -1080,7 +1080,7 @@ function initThree() {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 400);
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.__nebulaPhone ? 1 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
 
@@ -1108,6 +1108,7 @@ function initThree() {
   const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.35, transparent: true, opacity: 0.48 });
   scene.add(new THREE.Points(starGeo, starMat));
   initCosmic();
+  if (window.__nebulaPhone && cosmic) { cosmic.milkyWay.visible = false; cosmic.twinkle.visible = false; }
   initGalaxyTrain();
 
   edgeGroup = new THREE.Group();
@@ -1190,6 +1191,14 @@ function initThree() {
   document.getElementById('stat-cross').textContent = graph.meta.crossEdges || 0;
   document.getElementById('stat-urls').textContent = graph.meta.verifiedArticleUrls || graph.nodes.filter(x => x.articleUrl).length;
 
+  if (window.__nebulaPhone) {
+    const rot = document.getElementById('toggle-rotate');
+    rot.checked = false; rot.disabled = true;
+    rot.closest('.toggle-row').style.opacity = '0.45';
+    threshold = 0.3;
+    const slider = document.getElementById('thresh-slider');
+    if (slider) slider.value = '0.30';
+  }
   bindEvents(renderer.domElement);
   applyLang();
   updateVisibility();
@@ -1472,6 +1481,24 @@ async function boot() {
     } catch (e) { /* try next candidate */ }
   }
   graph = loaded || EMBEDDED_DATA;
+  const isPhone = (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820)
+    || window.innerWidth < 640;
+  if (graph && isPhone) {
+    const latest = graph.nodes.reduce((m, n) => n.date > m ? n.date : m, '');
+    const cut = new Date(latest + 'T00:00:00'); cut.setDate(cut.getDate() - 30);
+    const cutStr = cut.toISOString().slice(0, 10);
+    graph.nodes = graph.nodes.filter(n => n.date >= cutStr)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const keep = new Set(graph.nodes.map(n => n.id));
+    graph.edges = graph.edges.filter(e => keep.has(e.source) && keep.has(e.target));
+    graph.meta = Object.assign({}, graph.meta, {
+      totalNodes: graph.nodes.length, totalEdges: graph.edges.length,
+      crossEdges: graph.edges.filter(e => e.cross).length,
+      verifiedArticleUrls: graph.nodes.filter(n => n.articleUrl).length,
+      dateRange: cutStr + ' ~ ' + latest + ' (모바일: 최근 1달)'
+    });
+    window.__nebulaPhone = true;
+  }
   if (!graph) { const b=document.getElementById('error-banner'); b.style.display='flex'; document.getElementById('error-text').textContent='data.json을 불러오지 못했습니다. 네트워크를 확인해 주세요.'; return; }
   try { initThree(); } catch (err) {
     const b = document.getElementById('error-banner');
