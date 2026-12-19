@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta name="nebula-version" content="1797650420">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EV·충전·배터리 3D 지식 성운</title>
@@ -684,7 +685,7 @@ function initCosmic() {
   beam.position.y = -2.6; ufo.add(beam);
   ufo.visible = false; group.add(ufo);
   const bubble = document.createElement('div');
-  bubble.id = 'alien-bubble'; bubble.textContent = '안녕하세요, 대표님!';
+  bubble.id = 'alien-bubble'; bubble.textContent = '안녕하세요! EV 뉴스 성운에 오신 걸 환영해요!';
   document.body.appendChild(bubble);
 
   // --- Comet (streaks every ~19s) ---
@@ -726,7 +727,7 @@ function initCosmic() {
 
   cosmic = { group, clouds, milkyWay, twinkle, ship, engine, ufo, alien, arm, ufoLights, bubble,
              comet, tailPos, tailGeo, stage, planet, planetMat, cracks, atmo, hole, disk, disk2, victims,
-             greetings: ['안녕하세요, 대표님!', 'EV 뉴스 보러 왔어요!', '충전은 잘 되고 있나요?', '지구의 전기차, 멋져요!', '또 만나요!'],
+             greetings: ['안녕하세요! EV 뉴스 성운에 오신 걸 환영해요!', 'EV 뉴스 보러 왔어요!', '충전은 잘 되고 있나요?', '지구의 전기차, 멋져요!', '또 만나요!'],
              greetIdx: 0, start: performance.now() };
 }
 function cosmicFly(obj, t, period, dur, yBase, zBase, arc) {
@@ -1007,22 +1008,22 @@ function drawPassengers(gt, phase, t) {
     gt.panel.style.backgroundPosition = (stage * 25) + '% 0%';
     const linesByLang = {
       ko: ['메텔: 다음 역은… 안드로메다예요.', '철이: 어…? 누가 보고 있어!',
-        '메텔: 대표님, 안녕하세요. 철이: 와아, 대표님이다!', '철이: 전기차 성운, 진짜 멋져요!',
-        '메텔: 또 만나요, 대표님. 철이: 빠이빠이~!'],
+        '메텔: 안녕하세요. 철이: 와아, EV 뉴스 성운이다!', '철이: 전기차 성운, 진짜 멋져요!',
+        '메텔: 또 만나요. 철이: 빠이빠이~!'],
       en: ['Maetel: Next stop… Andromeda.', 'Tetsuro: Huh…? Someone is watching!',
-        'Maetel: Hello, sir. Tetsuro: Wow, it is you!', 'Tetsuro: This EV nebula is amazing!',
+        'Maetel: Hello there. Tetsuro: Wow, the EV News Nebula!', 'Tetsuro: This EV nebula is amazing!',
         'Maetel: See you again. Tetsuro: Bye-bye~!'],
       th: ['เมเทล: สถานีต่อไป… แอนโดรเมดา', 'เท็ตสึโร: เอ๊ะ…? มีคนมองอยู่!',
-        'เมเทล: สวัสดีค่ะท่านประธาน เท็ตสึโร: ว้าว ท่านประธานนี่เอง!', 'เท็ตสึโร: เนบิวลารถไฟฟ้าเจ๋งมาก!',
+        'เมเทล: สวัสดีค่ะ เท็ตสึโร: ว้าว เนบิวลารถไฟฟ้า!', 'เท็ตสึโร: เนบิวลารถไฟฟ้าเจ๋งมาก!',
         'เมเทล: แล้วพบกันใหม่ค่ะ เท็ตสึโร: บ๊ายบาย~!'],
       my: ['မေတဲလ်- နောက်ဘူတာက… အင်ဒရိုမီဒါပါ။', 'တက်ဆုရို- ဟင်…? တစ်ယောက်ယောက် ကြည့်နေတယ်!',
-        'မေတဲလ်- မင်္ဂလာပါ ဥက္ကဋ္ဌကြီး။ တက်ဆုရို- ဝါး၊ ဥက္ကဋ္ဌကြီးပဲ!', 'တက်ဆုရို- EV နက်ဗျူလာက အရမ်းမိုက်တယ်!',
+        'မေတဲလ်- မင်္ဂလာပါ။ တက်ဆုရို- ဝါး၊ EV နက်ဗျူလာပဲ!', 'တက်ဆုရို- EV နက်ဗျူလာက အရမ်းမိုက်တယ်!',
         'မေတဲလ်- နောက်မှ ပြန်တွေ့ကြမယ်။ တက်ဆုရို- ဘိုင့်ဘိုင်~!'],
       vi: ['Maetel: Ga tiếp theo… Andromeda.', 'Tetsuro: Ơ…? Có ai đang nhìn kìa!',
-        'Maetel: Chào ngài chủ tịch. Tetsuro: Wow, là ngài chủ tịch!', 'Tetsuro: Tinh vân xe điện tuyệt quá!',
-        'Maetel: Hẹn gặp lại ngài. Tetsuro: Tạm biệt~!'],
+        'Maetel: Xin chào. Tetsuro: Wow, tinh vân xe điện!', 'Tetsuro: Tinh vân xe điện tuyệt quá!',
+        'Maetel: Hẹn gặp lại. Tetsuro: Tạm biệt~!'],
       ms: ['Maetel: Stesen seterusnya… Andromeda.', 'Tetsuro: Eh…? Ada orang memerhati!',
-        'Maetel: Helo, tuan pengerusi. Tetsuro: Wah, tuan pengerusi!', 'Tetsuro: Nebula EV ini hebat!',
+        'Maetel: Helo. Tetsuro: Wah, Nebula EV!', 'Tetsuro: Nebula EV ini hebat!',
         'Maetel: Jumpa lagi. Tetsuro: Bye-bye~!']
     };
     gt.caption.textContent = (linesByLang[currentLang] || linesByLang.ko)[stage];
@@ -1442,6 +1443,22 @@ function animate() {
   updateLabels();
   renderer.render(scene, camera);
 }
+
+
+// Self-update: if a newer viewer is published, reload once past the cache.
+(function() {
+  const mine = document.querySelector('meta[name="nebula-version"]')?.content;
+  if (!mine || sessionStorage.getItem('nebula-reloaded') === mine) return;
+  fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.text())
+    .then(html => {
+      const m = html.match(/nebula-version" content="(\d+)"/);
+      if (m && m[1] !== mine) {
+        sessionStorage.setItem('nebula-reloaded', m[1]);
+        location.replace(location.pathname + '?v=' + m[1]);
+      }
+    }).catch(() => {});
+})();
 
 async function boot() {
   const candidates = ['./data.json', 'https://raw.githubusercontent.com/bkmir74/ev-news-nebula/main/data.json', './data/nodes.json'];
