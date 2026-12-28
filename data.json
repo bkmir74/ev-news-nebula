@@ -1,11 +1,11 @@
 {
  "meta": {
   "title": "EV·충전·배터리 이메일 3D 지식 성운",
-  "dateRange": "2026-07-01 ~ 2026-12-23",
-  "totalNodes": 763,
+  "dateRange": "2026-07-01 ~ 2026-12-28",
+  "totalNodes": 774,
   "fullBodyRead": 15,
-  "totalEdges": 4457,
-  "crossEdges": 1523,
+  "totalEdges": 4586,
+  "crossEdges": 1568,
   "bridgeCount": 21,
   "outlierCount": 45,
   "simThreshold": 0.145,
@@ -13,7 +13,7 @@
    {
     "name": "정책·보조금·통상",
     "color": "#38bdf8",
-    "count": 63,
+    "count": 64,
     "i18n": {
      "ko": "정책·보조금·통상",
      "en": "Policy · Subsidies · Trade",
@@ -26,7 +26,7 @@
    {
     "name": "배터리·차세대기술·ESS",
     "color": "#a855f7",
-    "count": 214,
+    "count": 217,
     "i18n": {
      "ko": "배터리·차세대기술·ESS",
      "en": "Battery · Next-Gen Tech · ESS",
@@ -52,7 +52,7 @@
    {
     "name": "완성차·신차·글로벌시장",
     "color": "#f59e0b",
-    "count": 346,
+    "count": 350,
     "i18n": {
      "ko": "완성차·신차·글로벌시장",
      "en": "OEMs · New Models · Global Market",
@@ -65,7 +65,7 @@
    {
     "name": "화재·안전·리콜·대응",
     "color": "#f43f5e",
-    "count": 34,
+    "count": 37,
     "i18n": {
      "ko": "화재·안전·리콜·대응",
      "en": "Fire · Safety · Recalls · Response",
@@ -137,7 +137,7 @@
   "topEntities": [
    {
     "name": "전기차",
-    "count": 437
+    "count": 441
    },
    {
     "name": "EV",
@@ -145,11 +145,11 @@
    },
    {
     "name": "배터리",
-    "count": 295
+    "count": 300
    },
    {
     "name": "시장",
-    "count": 212
+    "count": 213
    },
    {
     "name": "AI",
@@ -157,31 +157,31 @@
    },
    {
     "name": "BYD",
-    "count": 173
-   },
-   {
-    "name": "ESS",
-    "count": 170
+    "count": 174
    },
    {
     "name": "기아",
-    "count": 168
+    "count": 171
+   },
+   {
+    "name": "ESS",
+    "count": 171
    },
    {
     "name": "현대차",
-    "count": 166
+    "count": 167
    },
    {
     "name": "중국",
-    "count": 163
+    "count": 165
    },
    {
     "name": "충전",
-    "count": 160
+    "count": 161
    },
    {
     "name": "판매",
-    "count": 136
+    "count": 138
    },
    {
     "name": "테슬라",
@@ -189,7 +189,7 @@
    },
    {
     "name": "가격",
-    "count": 112
+    "count": 113
    },
    {
     "name": "SUV",
@@ -291,12 +291,12 @@
     "note": "뉴스레터 스윕 중 포착된 반복 B2B 소싱 상품 알림(동일 유형 다수 제외 후 대표 1건 수록)."
    }
   ],
-  "updatedAt": "2026-12-24T08:45:00+09:00",
-  "verifiedArticleUrls": 641,
+  "updatedAt": "2026-12-28T09:00:00+09:00",
+  "verifiedArticleUrls": 652,
   "sourceTypeCounts": {
-   "alert": 740,
+   "alert": 747,
    "newsletter": 13,
-   "work_info": 10
+   "work_info": 14
   },
   "categoryI18n": {
    "정책·보조금·통상": {
@@ -486,9 +486,9 @@
    "x": -6.5,
    "y": 2.29,
    "z": 10.18,
-   "degree": 11,
+   "degree": 12,
    "crossDegree": 4,
-   "strength": 2.75,
+   "strength": 3.55,
    "betweenness": 0.034,
    "outlierScore": 0.417,
    "isBridge": false,
@@ -1808,9 +1808,9 @@
    "x": 5.86,
    "y": -2.18,
    "z": 18.31,
-   "degree": 6,
+   "degree": 7,
    "crossDegree": 0,
-   "strength": 1.25,
+   "strength": 2.05,
    "betweenness": 0.0016,
    "outlierScore": 0.324,
    "isBridge": false,
@@ -3299,9 +3299,9 @@
    "x": 3.19,
    "y": -13.06,
    "z": -0.2,
-   "degree": 13,
+   "degree": 14,
    "crossDegree": 13,
-   "strength": 2.75,
+   "strength": 3.45,
    "betweenness": 0.0117,
    "outlierScore": 0.454,
    "isBridge": true,
@@ -3777,9 +3777,9 @@
    "x": -2.26,
    "y": 1.55,
    "z": 9.12,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 5,
-   "strength": 4.3,
+   "strength": 5.1,
    "betweenness": 0.081,
    "outlierScore": 0.278,
    "isBridge": true,
@@ -4300,9 +4300,9 @@
    "x": -3.23,
    "y": 0.14,
    "z": 16.35,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 6,
-   "strength": 2.85,
+   "strength": 3.65,
    "betweenness": 0.0437,
    "outlierScore": 0.427,
    "isBridge": false,
@@ -7135,9 +7135,9 @@
    "x": 7.8,
    "y": -3.61,
    "z": 3.76,
-   "degree": 16,
+   "degree": 18,
    "crossDegree": 3,
-   "strength": 4.75,
+   "strength": 6.45,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7199,9 +7199,9 @@
    "x": -3.64,
    "y": -9.89,
    "z": 6.94,
-   "degree": 20,
+   "degree": 21,
    "crossDegree": 5,
-   "strength": 8.9,
+   "strength": 9.7,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7262,9 +7262,9 @@
    "x": -6.81,
    "y": -2.62,
    "z": 9.9,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 4,
-   "strength": 4.7,
+   "strength": 5.5,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7380,9 +7380,9 @@
    "x": -1.45,
    "y": 6.98,
    "z": 7.92,
-   "degree": 18,
+   "degree": 19,
    "crossDegree": 9,
-   "strength": 8.35,
+   "strength": 9.35,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7443,9 +7443,9 @@
    "x": -3.28,
    "y": 3.59,
    "z": 18.58,
-   "degree": 16,
-   "crossDegree": 2,
-   "strength": 5.0,
+   "degree": 18,
+   "crossDegree": 3,
+   "strength": 6.6,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7683,9 +7683,9 @@
    "x": 14.2,
    "y": 1.83,
    "z": -5.87,
-   "degree": 15,
-   "crossDegree": 5,
-   "strength": 4.4,
+   "degree": 16,
+   "crossDegree": 6,
+   "strength": 5.3,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7809,9 +7809,9 @@
    "x": -4.34,
    "y": 0.13,
    "z": 15.27,
-   "degree": 19,
+   "degree": 22,
    "crossDegree": 1,
-   "strength": 9.8,
+   "strength": 12.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7871,9 +7871,9 @@
    "x": 17.38,
    "y": 7.83,
    "z": -9.97,
-   "degree": 19,
-   "crossDegree": 6,
-   "strength": 6.55,
+   "degree": 21,
+   "crossDegree": 8,
+   "strength": 8.05,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7935,9 +7935,9 @@
    "x": 3.63,
    "y": -9.04,
    "z": 9.2,
-   "degree": 19,
+   "degree": 21,
    "crossDegree": 1,
-   "strength": 9.75,
+   "strength": 11.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -7999,9 +7999,9 @@
    "x": 7.87,
    "y": 3.45,
    "z": 16.68,
-   "degree": 16,
-   "crossDegree": 4,
-   "strength": 6.55,
+   "degree": 18,
+   "crossDegree": 6,
+   "strength": 8.05,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -8427,9 +8427,9 @@
    "x": 12.93,
    "y": 1.41,
    "z": -16.04,
-   "degree": 15,
-   "crossDegree": 1,
-   "strength": 5.65,
+   "degree": 16,
+   "crossDegree": 2,
+   "strength": 6.45,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -8553,9 +8553,9 @@
    "x": 16.6,
    "y": 0.84,
    "z": -10.53,
-   "degree": 16,
-   "crossDegree": 7,
-   "strength": 5.65,
+   "degree": 17,
+   "crossDegree": 8,
+   "strength": 6.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -8738,9 +8738,9 @@
    "x": 21.89,
    "y": 10.44,
    "z": -6.15,
-   "degree": 16,
-   "crossDegree": 8,
-   "strength": 4.7,
+   "degree": 17,
+   "crossDegree": 9,
+   "strength": 5.6,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -8865,9 +8865,9 @@
    "x": 6.74,
    "y": 4.23,
    "z": 17.6,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 1,
-   "strength": 6.0,
+   "strength": 6.8,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -9050,9 +9050,9 @@
    "x": 15.75,
    "y": 13.48,
    "z": -9.82,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 0,
-   "strength": 4.85,
+   "strength": 5.65,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -9114,9 +9114,9 @@
    "x": -4.06,
    "y": -2.55,
    "z": 8.14,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 1,
-   "strength": 7.1,
+   "strength": 8.0,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -9355,9 +9355,9 @@
    "x": -3.59,
    "y": -21.31,
    "z": -3.64,
-   "degree": 16,
-   "crossDegree": 14,
-   "strength": 4.8,
+   "degree": 17,
+   "crossDegree": 15,
+   "strength": 5.6,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": true,
@@ -9664,9 +9664,9 @@
    "x": 9.05,
    "y": 4.09,
    "z": -13.21,
-   "degree": 19,
+   "degree": 22,
    "crossDegree": 1,
-   "strength": 8.55,
+   "strength": 11.15,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -9728,9 +9728,9 @@
    "x": -6.11,
    "y": -6.78,
    "z": 7.01,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 2,
-   "strength": 4.55,
+   "strength": 5.35,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -9789,9 +9789,9 @@
    "x": 7.66,
    "y": 0.91,
    "z": 14.0,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 3,
-   "strength": 4.15,
+   "strength": 4.95,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10155,9 +10155,9 @@
    "x": 21.19,
    "y": -1.28,
    "z": -17.73,
-   "degree": 16,
+   "degree": 18,
    "crossDegree": 0,
-   "strength": 6.6,
+   "strength": 8.3,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10276,9 +10276,9 @@
    "x": 8.43,
    "y": -5.3,
    "z": 6.09,
-   "degree": 17,
+   "degree": 18,
    "crossDegree": 5,
-   "strength": 7.45,
+   "strength": 8.25,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10396,9 +10396,9 @@
    "x": 10.18,
    "y": -1.84,
    "z": -6.72,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 2,
-   "strength": 4.95,
+   "strength": 5.85,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10458,9 +10458,9 @@
    "x": -0.04,
    "y": 3.87,
    "z": 8.84,
-   "degree": 14,
+   "degree": 16,
    "crossDegree": 2,
-   "strength": 4.25,
+   "strength": 5.95,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10641,9 +10641,9 @@
    "x": 6.74,
    "y": 2.53,
    "z": 13.78,
-   "degree": 18,
+   "degree": 19,
    "crossDegree": 0,
-   "strength": 9.3,
+   "strength": 10.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -10705,9 +10705,9 @@
    "x": 8.91,
    "y": 1.9,
    "z": -12.93,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 2,
-   "strength": 5.85,
+   "strength": 6.75,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -11229,9 +11229,9 @@
    "x": 17.31,
    "y": 13.19,
    "z": -17.45,
-   "degree": 16,
-   "crossDegree": 2,
-   "strength": 6.15,
+   "degree": 18,
+   "crossDegree": 3,
+   "strength": 7.75,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -11967,9 +11967,9 @@
    "x": 20.98,
    "y": 1.69,
    "z": -5.73,
-   "degree": 17,
-   "crossDegree": 8,
-   "strength": 7.05,
+   "degree": 19,
+   "crossDegree": 10,
+   "strength": 8.85,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -12215,9 +12215,9 @@
    "x": 18.72,
    "y": 1.97,
    "z": -3.89,
-   "degree": 16,
+   "degree": 18,
    "crossDegree": 1,
-   "strength": 6.8,
+   "strength": 8.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -12399,9 +12399,9 @@
    "x": 8.06,
    "y": 2.96,
    "z": -16.18,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 0,
-   "strength": 5.1,
+   "strength": 5.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -12904,9 +12904,9 @@
    "x": -4.34,
    "y": 1.97,
    "z": 10.32,
-   "degree": 16,
-   "crossDegree": 2,
-   "strength": 5.35,
+   "degree": 17,
+   "crossDegree": 3,
+   "strength": 6.15,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -12965,9 +12965,9 @@
    "x": 16.53,
    "y": 14.54,
    "z": -18.58,
-   "degree": 16,
-   "crossDegree": 1,
-   "strength": 5.6,
+   "degree": 17,
+   "crossDegree": 2,
+   "strength": 6.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -13027,9 +13027,9 @@
    "x": 6.17,
    "y": 2.46,
    "z": 17.45,
-   "degree": 18,
+   "degree": 19,
    "crossDegree": 1,
-   "strength": 8.1,
+   "strength": 9.0,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -13274,9 +13274,9 @@
    "x": -2.93,
    "y": 2.53,
    "z": 12.44,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 9,
-   "strength": 3.25,
+   "strength": 4.05,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -13554,9 +13554,9 @@
    "x": 14.34,
    "y": -2.05,
    "z": -16.11,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 0,
-   "strength": 6.4,
+   "strength": 7.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -14036,9 +14036,9 @@
    "x": 18.36,
    "y": 3.67,
    "z": -10.18,
-   "degree": 14,
-   "crossDegree": 1,
-   "strength": 4.5,
+   "degree": 15,
+   "crossDegree": 2,
+   "strength": 5.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -14164,9 +14164,9 @@
    "x": 7.66,
    "y": 5.85,
    "z": 14.7,
-   "degree": 14,
+   "degree": 16,
    "crossDegree": 1,
-   "strength": 5.4,
+   "strength": 7.1,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -14343,9 +14343,9 @@
    "x": 20.2,
    "y": 13.9,
    "z": -16.46,
-   "degree": 17,
+   "degree": 19,
    "crossDegree": 0,
-   "strength": 7.35,
+   "strength": 9.15,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -15047,9 +15047,9 @@
    "x": 16.11,
    "y": -0.29,
    "z": -15.12,
-   "degree": 15,
+   "degree": 17,
    "crossDegree": 0,
-   "strength": 6.85,
+   "strength": 8.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -15293,9 +15293,9 @@
    "x": 8.62,
    "y": 12.21,
    "z": -14.13,
-   "degree": 17,
-   "crossDegree": 1,
-   "strength": 7.75,
+   "degree": 18,
+   "crossDegree": 2,
+   "strength": 8.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -15663,9 +15663,9 @@
    "x": -16.22,
    "y": -7.05,
    "z": 9.63,
-   "degree": 15,
-   "crossDegree": 14,
-   "strength": 4.85,
+   "degree": 16,
+   "crossDegree": 15,
+   "strength": 5.65,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16036,9 +16036,9 @@
    "x": -1.59,
    "y": 5.92,
    "z": 12.58,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 4.5,
+   "strength": 5.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16159,9 +16159,9 @@
    "x": -2.16,
    "y": 4.93,
    "z": 8.98,
-   "degree": 15,
-   "crossDegree": 4,
-   "strength": 4.15,
+   "degree": 19,
+   "crossDegree": 7,
+   "strength": 7.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16337,9 +16337,9 @@
    "x": -4.34,
    "y": 1.26,
    "z": 18.87,
-   "degree": 16,
-   "crossDegree": 9,
-   "strength": 5.85,
+   "degree": 19,
+   "crossDegree": 12,
+   "strength": 8.35,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16582,9 +16582,9 @@
    "x": 16.95,
    "y": 8.18,
    "z": -4.11,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 3,
-   "strength": 5.3,
+   "strength": 6.1,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16646,9 +16646,9 @@
    "x": 5.89,
    "y": 3.52,
    "z": 7.92,
-   "degree": 19,
+   "degree": 20,
    "crossDegree": 8,
-   "strength": 9.0,
+   "strength": 9.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -16830,9 +16830,9 @@
    "x": 5.73,
    "y": -1.28,
    "z": -13.92,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 10,
-   "strength": 5.1,
+   "strength": 5.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -17295,9 +17295,9 @@
    "x": 21.68,
    "y": 12.77,
    "z": -18.72,
-   "degree": 17,
+   "degree": 18,
    "crossDegree": 0,
-   "strength": 7.5,
+   "strength": 8.3,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -17423,9 +17423,9 @@
    "x": 8.06,
    "y": 6.21,
    "z": -15.26,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 13,
-   "strength": 3.95,
+   "strength": 4.75,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -17670,9 +17670,9 @@
    "x": -2.72,
    "y": 4.65,
    "z": 19.71,
-   "degree": 18,
+   "degree": 19,
    "crossDegree": 1,
-   "strength": 8.8,
+   "strength": 9.7,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -17791,9 +17791,9 @@
    "x": 14.06,
    "y": -0.22,
    "z": -18.65,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 5.4,
+   "strength": 6.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -18040,9 +18040,9 @@
    "x": 6.29,
    "y": 13.19,
    "z": -14.27,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 5.1,
+   "strength": 5.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -18351,9 +18351,9 @@
    "x": -5.19,
    "y": -4.46,
    "z": 8.56,
-   "degree": 14,
-   "crossDegree": 3,
-   "strength": 4.5,
+   "degree": 15,
+   "crossDegree": 4,
+   "strength": 5.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -19386,9 +19386,9 @@
    "x": 6.74,
    "y": -2.13,
    "z": 4.25,
-   "degree": 15,
-   "crossDegree": 7,
-   "strength": 4.4,
+   "degree": 16,
+   "crossDegree": 8,
+   "strength": 5.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -19634,9 +19634,9 @@
    "x": 10.38,
    "y": -9.58,
    "z": 3.22,
-   "degree": 17,
+   "degree": 18,
    "crossDegree": 15,
-   "strength": 7.0,
+   "strength": 7.8,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": true,
@@ -19876,9 +19876,9 @@
    "x": 1.02,
    "y": -4.53,
    "z": 18.3,
-   "degree": 14,
-   "crossDegree": 6,
-   "strength": 3.7,
+   "degree": 15,
+   "crossDegree": 7,
+   "strength": 4.5,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -20489,9 +20489,9 @@
    "x": 22.11,
    "y": -1.21,
    "z": -7.49,
-   "degree": 15,
-   "crossDegree": 3,
-   "strength": 5.6,
+   "degree": 16,
+   "crossDegree": 4,
+   "strength": 6.4,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -22022,9 +22022,9 @@
    "x": 7.35,
    "y": -0.15,
    "z": -17.45,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 0,
-   "strength": 5.75,
+   "strength": 6.65,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -22327,9 +22327,9 @@
    "x": 5.8,
    "y": 6.84,
    "z": -18.15,
-   "degree": 14,
-   "crossDegree": 11,
-   "strength": 4.2,
+   "degree": 15,
+   "crossDegree": 12,
+   "strength": 5.0,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -22448,9 +22448,9 @@
    "x": 9.05,
    "y": 9.81,
    "z": -4.11,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 5.1,
+   "strength": 5.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -23534,9 +23534,9 @@
    "x": 8.76,
    "y": 3.67,
    "z": -15.05,
-   "degree": 15,
-   "crossDegree": 4,
-   "strength": 5.4,
+   "degree": 16,
+   "crossDegree": 5,
+   "strength": 6.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -25167,9 +25167,9 @@
    "x": 7.16,
    "y": -6.5,
    "z": 16.25,
-   "degree": 14,
-   "crossDegree": 1,
-   "strength": 4.75,
+   "degree": 15,
+   "crossDegree": 2,
+   "strength": 5.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -26120,9 +26120,9 @@
    "x": 21.47,
    "y": 2.75,
    "z": -7.85,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 0,
-   "strength": 6.8,
+   "strength": 7.8,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -26370,9 +26370,9 @@
    "x": 22.39,
    "y": 1.41,
    "z": -2.48,
-   "degree": 15,
+   "degree": 16,
    "crossDegree": 0,
-   "strength": 6.8,
+   "strength": 7.7,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -28098,9 +28098,9 @@
    "x": 4.9,
    "y": -9.47,
    "z": 16.68,
-   "degree": 15,
-   "crossDegree": 2,
-   "strength": 5.75,
+   "degree": 17,
+   "crossDegree": 3,
+   "strength": 7.35,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -28713,9 +28713,9 @@
    "x": 10.2,
    "y": 5.78,
    "z": 4.75,
-   "degree": 14,
-   "crossDegree": 5,
-   "strength": 4.2,
+   "degree": 15,
+   "crossDegree": 6,
+   "strength": 4.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -28897,9 +28897,9 @@
    "x": 8.36,
    "y": 2.39,
    "z": 18.94,
-   "degree": 14,
-   "crossDegree": 5,
-   "strength": 4.9,
+   "degree": 17,
+   "crossDegree": 8,
+   "strength": 7.3,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -29378,9 +29378,9 @@
    "x": -5.05,
    "y": -1.49,
    "z": 15.9,
-   "degree": 14,
-   "crossDegree": 2,
-   "strength": 3.05,
+   "degree": 15,
+   "crossDegree": 3,
+   "strength": 3.85,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -30173,9 +30173,9 @@
    "x": 11.8,
    "y": 6.77,
    "z": -1.78,
-   "degree": 15,
-   "crossDegree": 2,
-   "strength": 4.85,
+   "degree": 17,
+   "crossDegree": 4,
+   "strength": 6.35,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -30236,9 +30236,9 @@
    "x": -7.03,
    "y": -6.36,
    "z": 8.0,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 2,
-   "strength": 6.7,
+   "strength": 7.7,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -30417,9 +30417,9 @@
    "x": 20.55,
    "y": 5.08,
    "z": -11.87,
-   "degree": 15,
-   "crossDegree": 0,
-   "strength": 5.45,
+   "degree": 16,
+   "crossDegree": 1,
+   "strength": 6.25,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -31557,9 +31557,9 @@
    "x": 21.47,
    "y": 0.28,
    "z": -5.02,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 0,
-   "strength": 7.05,
+   "strength": 7.95,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -31970,9 +31970,9 @@
    "x": 2.86,
    "y": -8.83,
    "z": 17.95,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 5,
-   "strength": 6.5,
+   "strength": 7.5,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -32094,9 +32094,9 @@
    "x": 10.95,
    "y": 6.07,
    "z": -7.78,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 0,
-   "strength": 4.8,
+   "strength": 5.6,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -32518,9 +32518,9 @@
    "x": 9.49,
    "y": 0.7,
    "z": 3.97,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 4.8,
+   "strength": 5.7,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -34403,9 +34403,9 @@
    "x": 16.6,
    "y": 5.5,
    "z": -5.73,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 0,
-   "strength": 7.35,
+   "strength": 8.25,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -34834,9 +34834,9 @@
    "x": 18.08,
    "y": -1.13,
    "z": -10.6,
-   "degree": 16,
-   "crossDegree": 2,
-   "strength": 6.75,
+   "degree": 17,
+   "crossDegree": 3,
+   "strength": 7.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -35199,9 +35199,9 @@
    "x": 8.57,
    "y": -2.34,
    "z": 17.45,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 1,
-   "strength": 5.4,
+   "strength": 6.3,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -35379,9 +35379,9 @@
    "x": 2.36,
    "y": -3.26,
    "z": 9.76,
-   "degree": 16,
+   "degree": 17,
    "crossDegree": 2,
-   "strength": 6.65,
+   "strength": 7.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -35442,9 +35442,9 @@
    "x": 8.29,
    "y": -7.14,
    "z": 11.45,
-   "degree": 16,
+   "degree": 18,
    "crossDegree": 1,
-   "strength": 6.65,
+   "strength": 8.45,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -36418,9 +36418,9 @@
    "x": 6.53,
    "y": -9.47,
    "z": 17.88,
-   "degree": 14,
-   "crossDegree": 0,
-   "strength": 4.75,
+   "degree": 16,
+   "crossDegree": 1,
+   "strength": 6.45,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -36664,9 +36664,9 @@
    "x": 4.34,
    "y": -2.41,
    "z": 15.76,
-   "degree": 15,
-   "crossDegree": 0,
-   "strength": 6.5,
+   "degree": 18,
+   "crossDegree": 1,
+   "strength": 9.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -37678,9 +37678,9 @@
    "x": -1.31,
    "y": -6.57,
    "z": 9.41,
-   "degree": 14,
-   "crossDegree": 1,
-   "strength": 4.75,
+   "degree": 15,
+   "crossDegree": 2,
+   "strength": 5.55,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -38087,9 +38087,9 @@
    "x": 20.76,
    "y": 11.99,
    "z": -9.4,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 5,
-   "strength": 4.15,
+   "strength": 4.95,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -41448,9 +41448,9 @@
    "x": 4.2,
    "y": 4.58,
    "z": 3.76,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 2,
-   "strength": 3.3,
+   "strength": 4.2,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -42337,9 +42337,9 @@
    "x": 19.42,
    "y": 9.81,
    "z": -14.34,
-   "degree": 14,
-   "crossDegree": 0,
-   "strength": 5.0,
+   "degree": 15,
+   "crossDegree": 1,
+   "strength": 5.8,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -42581,9 +42581,9 @@
    "x": 10.25,
    "y": 5.64,
    "z": -7.64,
-   "degree": 14,
+   "degree": 15,
    "crossDegree": 0,
-   "strength": 5.1,
+   "strength": 5.9,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -43223,9 +43223,9 @@
    "x": 18.29,
    "y": -17.53,
    "z": -2.97,
-   "degree": 8,
+   "degree": 11,
    "crossDegree": 7,
-   "strength": 6.6,
+   "strength": 9.0,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -43450,9 +43450,9 @@
    "x": 2.55,
    "y": -2.6,
    "z": 12.34,
-   "degree": 12,
+   "degree": 13,
    "crossDegree": 1,
-   "strength": 12.0,
+   "strength": 13.0,
    "betweenness": 0,
    "outlierScore": 0,
    "isBridge": false,
@@ -44091,6 +44091,493 @@
     "my": "ကားထုတ်လုပ်သူ · မော်ဒယ်သစ် · ကမ္ဘာ့ဈေးကွက်",
     "vi": "Hãng xe · Mẫu mới · Thị trường toàn cầu",
     "ms": "OEM · Model Baharu · Pasaran Global"
+   },
+   "translations": {}
+  },
+  {
+   "id": 763,
+   "date": "2026-12-28",
+   "sender": "Google 알리미 (EV)",
+   "subject": "기아 EV2 네덜란드 올해의 차, 11월 기아 점유율 10.1% - 글로벌이코노믹",
+   "summary": "네덜란드 오토 리뷰가 기아 EV2를 2026 올해의 차로 선정. 11월 네덜란드 기아 등록 3,665대 점유율 10.1% 1위, EV2 596대, 프랑스 11월 EV2 1,684대로 르노 4(1,639대) 앞섬. 61kWh 최대 453km.",
+   "category": "완성차·신차·글로벌시장",
+   "color": "#f59e0b",
+   "entities": [
+    "기아",
+    "EV2",
+    "네덜란드",
+    "유럽",
+    "판매",
+    "전기차"
+   ],
+   "x": 0.2,
+   "y": -1.18,
+   "z": 7.88,
+   "degree": 12,
+   "crossDegree": 0,
+   "strength": 10.7,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.g-enews.com/article/World/2026/12/2026122806041858842bd56fbc3c_1",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "완성차·신차·글로벌시장",
+    "en": "OEMs · New Models · Global Market",
+    "th": "ผู้ผลิตรถ · รุ่นใหม่ · ตลาดโลก",
+    "my": "ကားထုတ်လုပ်သူ · မော်ဒယ်သစ် · ကမ္ဘာ့ဈေးကွက်",
+    "vi": "Hãng xe · Mẫu mới · Thị trường toàn cầu",
+    "ms": "OEM · Model Baharu · Pasaran Global"
+   },
+   "translations": {}
+  },
+  {
+   "id": 764,
+   "date": "2026-12-27",
+   "sender": "Google 알리미 (배터리)",
+   "subject": "중국 배터리 과잉생산 구조조정, 11년 만 - 한국경제",
+   "summary": "중국 공업정보화부가 2027년 태양광·리튬배터리 생산능력 관리를 우선 과제로 지정, 철강·석탄 이후 11년 만 구조조정. 증설 계획 100건 2,608.5GWh, 수출 부가세 환급 폐지 예정. K배터리 가격 압박 완화 기대.",
+   "category": "배터리·차세대기술·ESS",
+   "color": "#a855f7",
+   "entities": [
+    "중국",
+    "배터리",
+    "과잉생산",
+    "LG에너지솔루션",
+    "삼성SDI",
+    "SK온",
+    "정책"
+   ],
+   "x": 14.16,
+   "y": 6.57,
+   "z": -7.92,
+   "degree": 12,
+   "crossDegree": 1,
+   "strength": 11.0,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.hankyung.com/article/2026122740911",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "배터리·차세대기술·ESS",
+    "en": "Battery · Next-Gen Tech · ESS",
+    "th": "แบตเตอรี่ · เทคโนโลยียุคใหม่ · ESS",
+    "my": "ဘက်ထရီ · နည်းပညာသစ် · ESS",
+    "vi": "Pin · Công nghệ mới · ESS",
+    "ms": "Bateri · Teknologi Baharu · ESS"
+   },
+   "translations": {}
+  },
+  {
+   "id": 765,
+   "date": "2026-12-27",
+   "sender": "웹 검색 (연합뉴스)",
+   "subject": "코나 EV·PV7, 2027 국내 전동화 대전 - 연합뉴스",
+   "summary": "현대차 코나 풀체인지 상반기·코나 EV 하반기, 기아 PV7 대형 전기 PBV 하반기 출시 파생 23종. BYD 국내 1~11월 23,093대 4위, 지커·샤오펑 진입, 2027 내수 168만대 +1.2% 전망.",
+   "category": "완성차·신차·글로벌시장",
+   "color": "#f59e0b",
+   "entities": [
+    "현대차",
+    "코나 EV",
+    "기아",
+    "PV7",
+    "BYD",
+    "한국",
+    "신차"
+   ],
+   "x": -1.93,
+   "y": 0.51,
+   "z": 8.95,
+   "degree": 12,
+   "crossDegree": 0,
+   "strength": 10.2,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "work_info",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.yna.co.kr/view/AKR20261224116400003",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "완성차·신차·글로벌시장",
+    "en": "OEMs · New Models · Global Market",
+    "th": "ผู้ผลิตรถ · รุ่นใหม่ · ตลาดโลก",
+    "my": "ကားထုတ်လုပ်သူ · မော်ဒယ်သစ် · ကမ္ဘာ့ဈေးကွက်",
+    "vi": "Hãng xe · Mẫu mới · Thị trường toàn cầu",
+    "ms": "OEM · Model Baharu · Pasaran Global"
+   },
+   "translations": {}
+  },
+  {
+   "id": 766,
+   "date": "2026-12-27",
+   "sender": "Google 알리미 (electric vehicle)",
+   "subject": "영국 전기차 신뢰도 MG S5 98.3% 1위, 기아 EV3 95.3% - This is Money",
+   "summary": "왓카 신뢰도 조사 차주 39,332명 225개 모델. MG S5 98.3% 1위, 기아 EV3 95.3% 고장신고 6% 전부 1주일 내 수리, VW ID.4 최하 69.9%.",
+   "category": "완성차·신차·글로벌시장",
+   "color": "#f59e0b",
+   "entities": [
+    "MG",
+    "기아",
+    "EV3",
+    "신뢰도",
+    "영국",
+    "전기차",
+    "안전"
+   ],
+   "x": 0.3,
+   "y": -4.95,
+   "z": 12.16,
+   "degree": 12,
+   "crossDegree": 1,
+   "strength": 10.0,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.thisismoney.co.uk/money/electriccars/article-16378305/Most-reliable-electric-cars.html",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "완성차·신차·글로벌시장",
+    "en": "OEMs · New Models · Global Market",
+    "th": "ผู้ผลิตรถ · รุ่นใหม่ · ตลาดโลก",
+    "my": "ကားထုတ်လုပ်သူ · မော်ဒယ်သစ် · ကမ္ဘာ့ဈေးကွက်",
+    "vi": "Hãng xe · Mẫu mới · Thị trường toàn cầu",
+    "ms": "OEM · Model Baharu · Pasaran Global"
+   },
+   "translations": {}
+  },
+  {
+   "id": 767,
+   "date": "2026-12-27",
+   "sender": "웹 검색 (Economic Times)",
+   "subject": "르노 알핀 A390 약 2,200대 운행중단 리콜, 인버터 과열 화재위험 - Economic Times",
+   "summary": "후륜 모터 인버터 부품 과열로 화재 위험, 차주에게 운행 중단 안내. 실제 화재 보고 없음, 절반 프랑스, 대체 이동수단 마련 중. 예방 리콜.",
+   "category": "화재·안전·리콜·대응",
+   "color": "#f43f5e",
+   "entities": [
+    "르노",
+    "알핀",
+    "A390",
+    "리콜",
+    "인버터",
+    "화재위험",
+    "안전"
+   ],
+   "x": 12.88,
+   "y": -11.58,
+   "z": -1.16,
+   "degree": 10,
+   "crossDegree": 6,
+   "strength": 7.1,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "work_info",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://economictimes.indiatimes.com/news/international/business/renault-issues-emergency-recall-of-2200-alpine-cars-over-engine-fire-risk/articleshow/137074383.cms",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "화재·안전·리콜·대응",
+    "en": "Fire · Safety · Recalls · Response",
+    "th": "อัคคีภัย · ความปลอดภัย · เรียกคืน",
+    "my": "မီးလောင်မှု · လုံခြုံရေး · ပြန်လည်သိမ်းဆည်းမှု",
+    "vi": "Cháy nổ · An toàn · Triệu hồi",
+    "ms": "Kebakaran · Keselamatan · Panggilan Balik"
+   },
+   "translations": {}
+  },
+  {
+   "id": 768,
+   "date": "2026-12-27",
+   "sender": "웹 검색 (EV Magazine)",
+   "subject": "폭스바겐그룹 72,700대 배터리 리콜, 충전 80% 제한 - EV Magazine",
+   "summary": "ID.3/ID.4/ID.7/ID. 버즈와 쿠프라 본 약 72,700대, 고전압 셀 제조 결함 가능성. OTA 충전 상한 80%·실외충전 권고, 진단 후 소프트웨어/모듈 교체 무료, 영구수리 일정 미정.",
+   "category": "화재·안전·리콜·대응",
+   "color": "#f43f5e",
+   "entities": [
+    "폭스바겐",
+    "ID.4",
+    "쿠프라",
+    "리콜",
+    "배터리",
+    "충전",
+    "안전"
+   ],
+   "x": 11.77,
+   "y": -17.77,
+   "z": 1.66,
+   "degree": 14,
+   "crossDegree": 10,
+   "strength": 11.6,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "work_info",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.evmagazine.eu/volkswagen-group-recalls-vw-id-and-cupra-born-cars-over-potential-battery-defects-and-caps-charging",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "화재·안전·리콜·대응",
+    "en": "Fire · Safety · Recalls · Response",
+    "th": "อัคคีภัย · ความปลอดภัย · เรียกคืน",
+    "my": "မီးလောင်မှု · လုံခြုံရေး · ပြန်လည်သိမ်းဆည်းမှု",
+    "vi": "Cháy nổ · An toàn · Triệu hồi",
+    "ms": "Kebakaran · Keselamatan · Panggilan Balik"
+   },
+   "translations": {}
+  },
+  {
+   "id": 769,
+   "date": "2026-12-27",
+   "sender": "Google 알리미 (배터리)",
+   "subject": "전고체 핵심 소재값 100배, 전기차 대신 로봇부터 - 중앙일보",
+   "summary": "전고체 배터리 핵심 소재 가격 부담으로 전기차보다 로봇 적용이 먼저라는 보도.",
+   "category": "배터리·차세대기술·ESS",
+   "color": "#a855f7",
+   "entities": [
+    "전고체",
+    "배터리",
+    "로봇",
+    "소재",
+    "가격"
+   ],
+   "x": 12.15,
+   "y": 5.39,
+   "z": -11.67,
+   "degree": 12,
+   "crossDegree": 3,
+   "strength": 9.3,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.joongang.co.kr/article/25491070",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "배터리·차세대기술·ESS",
+    "en": "Battery · Next-Gen Tech · ESS",
+    "th": "แบตเตอรี่ · เทคโนโลยียุคใหม่ · ESS",
+    "my": "ဘက်ထရီ · နည်းပညာသစ် · ESS",
+    "vi": "Pin · Công nghệ mới · ESS",
+    "ms": "Bateri · Teknologi Baharu · ESS"
+   },
+   "translations": {}
+  },
+  {
+   "id": 770,
+   "date": "2026-12-25",
+   "sender": "Google 알리미 (전기차)",
+   "subject": "중국 전기차 비중 첫 50% 돌파, 유럽도 역전 - 한국경제",
+   "summary": "중국 신차 중 전기차 비중이 처음 50%를 넘고 유럽에서도 역전이 나타났다는 보도.",
+   "category": "완성차·신차·글로벌시장",
+   "color": "#f59e0b",
+   "entities": [
+    "중국",
+    "전기차",
+    "시장",
+    "유럽",
+    "판매"
+   ],
+   "x": 2.9,
+   "y": -0.16,
+   "z": 7.77,
+   "degree": 12,
+   "crossDegree": 3,
+   "strength": 11.4,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.hankyung.com/article/2026122523881",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "완성차·신차·글로벌시장",
+    "en": "OEMs · New Models · Global Market",
+    "th": "ผู้ผลิตรถ · รุ่นใหม่ · ตลาดโลก",
+    "my": "ကားထုတ်လုပ်သူ · မော်ဒယ်သစ် · ကမ္ဘာ့ဈေးကွက်",
+    "vi": "Hãng xe · Mẫu mới · Thị trường toàn cầu",
+    "ms": "OEM · Model Baharu · Pasaran Global"
+   },
+   "translations": {}
+  },
+  {
+   "id": 771,
+   "date": "2026-12-27",
+   "sender": "Google 알리미 (electric vehicle)",
+   "subject": "Europe builds world-class EVs, will Americans pay? - The Verge",
+   "summary": "BMW iX3·메르세데스 GLC 등 유럽 전기차와 미국 관세 부담을 다룬 보도.",
+   "category": "정책·보조금·통상",
+   "color": "#38bdf8",
+   "entities": [
+    "BMW",
+    "메르세데스",
+    "유럽",
+    "미국",
+    "관세",
+    "전기차"
+   ],
+   "x": -18.54,
+   "y": 3.2,
+   "z": -1.87,
+   "degree": 12,
+   "crossDegree": 12,
+   "strength": 9.8,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.theverge.com/transportation/1061145/europe-evs-bmw-ix3-mercedes-glc-us-tariffs",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "정책·보조금·통상",
+    "en": "Policy · Subsidies · Trade",
+    "th": "นโยบาย · เงินอุดหนุน · การค้า",
+    "my": "မူဝါဒ · ထောက်ပံ့ကြေး · ကုန်သွယ်မှု",
+    "vi": "Chính sách · Trợ cấp · Thương mại",
+    "ms": "Dasar · Subsidi · Perdagangan"
+   },
+   "translations": {}
+  },
+  {
+   "id": 772,
+   "date": "2026-12-27",
+   "sender": "웹 검색 (LearnMyEV)",
+   "subject": "메르세데스 EQB 배터리 화재 리콜 소송, 미국 12,236대 - LearnMyEV",
+   "summary": "EQB 배터리 화재 리콜(26V073)과 충전 80% 제한, 미국 화재 보고 2건을 둘러싼 소송 보도. 리콜 대응 사안.",
+   "category": "화재·안전·리콜·대응",
+   "color": "#f43f5e",
+   "entities": [
+    "메르세데스",
+    "EQB",
+    "리콜",
+    "배터리",
+    "화재위험",
+    "안전",
+    "미국"
+   ],
+   "x": 11.5,
+   "y": -13.51,
+   "z": -0.9,
+   "degree": 12,
+   "crossDegree": 9,
+   "strength": 9.6,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "work_info",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.learnmyev.com/post/mercedes-eqb-lawsuit-buyback-battery-fire-recall-26v073-check-vin",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "화재·안전·리콜·대응",
+    "en": "Fire · Safety · Recalls · Response",
+    "th": "อัคคีภัย · ความปลอดภัย · เรียกคืน",
+    "my": "မီးလောင်မှု · လုံခြုံရေး · ပြန်လည်သိမ်းဆည်းမှု",
+    "vi": "Cháy nổ · An toàn · Triệu hồi",
+    "ms": "Kebakaran · Keselamatan · Panggilan Balik"
+   },
+   "translations": {}
+  },
+  {
+   "id": 773,
+   "date": "2026-12-26",
+   "sender": "Google 알리미 (배터리)",
+   "subject": "ESS가 떠받친 K-배터리, 국산 LFP 판도 - 디지털데일리",
+   "summary": "ESS 수요가 K-배터리를 떠받치는 가운데 국산 LFP 배터리 판도를 다룬 보도.",
+   "category": "배터리·차세대기술·ESS",
+   "color": "#a855f7",
+   "entities": [
+    "K-배터리",
+    "LFP",
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "x": 10.59,
+   "y": 8.96,
+   "z": -9.81,
+   "degree": 12,
+   "crossDegree": 0,
+   "strength": 9.7,
+   "betweenness": 0,
+   "outlierScore": 0,
+   "isBridge": false,
+   "isOutlier": false,
+   "notableNote": "",
+   "size": 1.2,
+   "sourceType": "alert",
+   "includedInNebula": true,
+   "trashPolicy": "confirm_before_trash",
+   "articleUrl": "https://www.ddaily.co.kr/page/view/2026122622504348856",
+   "hasDirectUrl": true,
+   "relatedArticles": [],
+   "categoryI18n": {
+    "ko": "배터리·차세대기술·ESS",
+    "en": "Battery · Next-Gen Tech · ESS",
+    "th": "แบตเตอรี่ · เทคโนโลยียุคใหม่ · ESS",
+    "my": "ဘက်ထရီ · နည်းပညာသစ် · ESS",
+    "vi": "Pin · Công nghệ mới · ESS",
+    "ms": "Bateri · Teknologi Baharu · ESS"
    },
    "translations": {}
   }
@@ -100823,6 +101310,1603 @@
     "유럽",
     "전기차",
     "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 149,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 155,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 157,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 201,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 240,
+   "weight": 0.9,
+   "cosine": 0.333,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 300,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 317,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 609,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 625,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 629,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 710,
+   "weight": 0.9,
+   "cosine": 0.364,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 763,
+   "target": 144,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "기아",
+    "유럽",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 185,
+   "weight": 1.0,
+   "cosine": 0.357,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 456,
+   "weight": 1.0,
+   "cosine": 0.357,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 193,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 197,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "LG에너지솔루션",
+    "배터리",
+    "삼성SDI",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 202,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 257,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "중국"
+   ],
+   "cross": true
+  },
+  {
+   "source": 764,
+   "target": 262,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 274,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 388,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "배터리",
+    "삼성SDI",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 460,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 545,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "SK온",
+    "배터리",
+    "삼성SDI",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 764,
+   "target": 592,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "LG에너지솔루션",
+    "SK온",
+    "배터리",
+    "삼성SDI"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 198,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "기아",
+    "신차",
+    "한국",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 259,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "BYD",
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 561,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "BYD",
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 605,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "BYD",
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 608,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "BYD",
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 609,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "기아",
+    "신차",
+    "한국",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 1,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "BYD",
+    "기아",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 28,
+   "weight": 0.8,
+   "cosine": 0.333,
+   "shared": [
+    "PV7",
+    "기아",
+    "신차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 71,
+   "weight": 0.8,
+   "cosine": 0.3,
+   "shared": [
+    "BYD",
+    "기아",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 82,
+   "weight": 0.8,
+   "cosine": 0.333,
+   "shared": [
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 145,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 765,
+   "target": 146,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "기아",
+    "신차",
+    "현대차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 292,
+   "weight": 1.0,
+   "cosine": 0.357,
+   "shared": [
+    "EV3",
+    "기아",
+    "안전",
+    "영국",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 290,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "EV3",
+    "기아",
+    "영국",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 488,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "EV3",
+    "기아",
+    "안전",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 155,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 172,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 180,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 766,
+   "target": 186,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 187,
+   "weight": 0.8,
+   "cosine": 0.231,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 195,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 198,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 244,
+   "weight": 0.8,
+   "cosine": 0.25,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 766,
+   "target": 259,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "EV3",
+    "기아",
+    "전기차"
+   ],
+   "cross": false
+  },
+  {
+   "source": 767,
+   "target": 772,
+   "weight": 0.8,
+   "cosine": 0.273,
+   "shared": [
+    "리콜",
+    "안전",
+    "화재위험"
+   ],
+   "cross": false
+  },
+  {
+   "source": 767,
+   "target": 61,
+   "weight": 0.7,
+   "cosine": 0.182,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 767,
+   "target": 292,
+   "weight": 0.7,
+   "cosine": 0.118,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 295,
+   "weight": 0.7,
+   "cosine": 0.118,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 488,
+   "weight": 0.7,
+   "cosine": 0.118,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 498,
+   "weight": 0.7,
+   "cosine": 0.118,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 501,
+   "weight": 0.7,
+   "cosine": 0.118,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 522,
+   "weight": 0.7,
+   "cosine": 0.133,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 767,
+   "target": 743,
+   "weight": 0.7,
+   "cosine": 0.2,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 767,
+   "target": 768,
+   "weight": 0.7,
+   "cosine": 0.167,
+   "shared": [
+    "리콜",
+    "안전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 768,
+   "target": 295,
+   "weight": 1.0,
+   "cosine": 0.357,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전",
+    "충전",
+    "폭스바겐"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 292,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전",
+    "폭스바겐"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 501,
+   "weight": 0.9,
+   "cosine": 0.267,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 743,
+   "weight": 0.9,
+   "cosine": 0.5,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 768,
+   "target": 156,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 165,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 238,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "배터리",
+    "충전",
+    "폭스바겐"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 239,
+   "weight": 0.8,
+   "cosine": 0.231,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 278,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 284,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 768,
+   "target": 349,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 768,
+   "target": 363,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "배터리",
+    "안전",
+    "충전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 769,
+   "target": 185,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 227,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 299,
+   "weight": 0.8,
+   "cosine": 0.25,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 311,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 313,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 395,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 554,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 653,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 729,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "가격",
+    "배터리",
+    "전고체"
+   ],
+   "cross": false
+  },
+  {
+   "source": 769,
+   "target": 149,
+   "weight": 0.7,
+   "cosine": 0.143,
+   "shared": [
+    "가격",
+    "배터리"
+   ],
+   "cross": true
+  },
+  {
+   "source": 769,
+   "target": 156,
+   "weight": 0.7,
+   "cosine": 0.154,
+   "shared": [
+    "가격",
+    "배터리"
+   ],
+   "cross": true
+  },
+  {
+   "source": 769,
+   "target": 158,
+   "weight": 0.7,
+   "cosine": 0.133,
+   "shared": [
+    "가격",
+    "배터리"
+   ],
+   "cross": true
+  },
+  {
+   "source": 770,
+   "target": 148,
+   "weight": 1.0,
+   "cosine": 0.556,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 223,
+   "weight": 1.0,
+   "cosine": 0.5,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": true
+  },
+  {
+   "source": 770,
+   "target": 523,
+   "weight": 1.0,
+   "cosine": 0.455,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 552,
+   "weight": 1.0,
+   "cosine": 0.417,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 629,
+   "weight": 1.0,
+   "cosine": 0.417,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 748,
+   "weight": 1.0,
+   "cosine": 0.833,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 144,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "중국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 153,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "시장",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": true
+  },
+  {
+   "source": 770,
+   "target": 155,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 157,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "시장",
+    "유럽",
+    "전기차",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 770,
+   "target": 167,
+   "weight": 0.9,
+   "cosine": 0.364,
+   "shared": [
+    "시장",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": true
+  },
+  {
+   "source": 770,
+   "target": 176,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "시장",
+    "전기차",
+    "중국",
+    "판매"
+   ],
+   "cross": false
+  },
+  {
+   "source": 771,
+   "target": 170,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "BMW",
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 328,
+   "weight": 0.9,
+   "cosine": 0.286,
+   "shared": [
+    "BMW",
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 158,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "BMW",
+    "미국",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 223,
+   "weight": 0.8,
+   "cosine": 0.231,
+   "shared": [
+    "BMW",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 353,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "BMW",
+    "미국",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 413,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 440,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "관세",
+    "미국",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 509,
+   "weight": 0.8,
+   "cosine": 0.25,
+   "shared": [
+    "BMW",
+    "미국",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 599,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 625,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 629,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "미국",
+    "유럽",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 771,
+   "target": 646,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "BMW",
+    "미국",
+    "전기차"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 211,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "미국",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 292,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 295,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 345,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "미국",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 393,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "리콜",
+    "미국",
+    "배터리"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 501,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 522,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 526,
+   "weight": 0.8,
+   "cosine": 0.2,
+   "shared": [
+    "리콜",
+    "미국",
+    "배터리"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 725,
+   "weight": 0.8,
+   "cosine": 0.188,
+   "shared": [
+    "미국",
+    "배터리",
+    "안전"
+   ],
+   "cross": true
+  },
+  {
+   "source": 772,
+   "target": 743,
+   "weight": 0.8,
+   "cosine": 0.333,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 772,
+   "target": 768,
+   "weight": 0.8,
+   "cosine": 0.273,
+   "shared": [
+    "리콜",
+    "배터리",
+    "안전"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 262,
+   "weight": 0.9,
+   "cosine": 0.308,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 175,
+   "weight": 0.8,
+   "cosine": 0.231,
+   "shared": [
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 185,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 193,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 211,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 227,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 230,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 249,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 274,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 303,
+   "weight": 0.8,
+   "cosine": 0.231,
+   "shared": [
+    "ESS",
+    "배터리",
+    "한국"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 319,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
+   ],
+   "cross": false
+  },
+  {
+   "source": 773,
+   "target": 323,
+   "weight": 0.8,
+   "cosine": 0.214,
+   "shared": [
+    "ESS",
+    "LFP",
+    "배터리"
    ],
    "cross": false
   }
